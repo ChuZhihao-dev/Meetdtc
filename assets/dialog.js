@@ -1,6 +1,6 @@
 import { Component } from '@theme/component';
 import { debounce, isClickedOutside, lockScroll, onAnimationEnd, unlockScroll } from '@theme/utilities';
-import { getScrollTop, scrollTo } from '@theme/scroll-container';
+import { getScrollContainer, getScrollTop, scrollTo } from '@theme/scroll-container';
 
 /**
  * A custom element that manages a dialog.
@@ -54,7 +54,7 @@ export class DialogComponent extends Component {
 
     // Prevent layout thrashing by separating DOM reads from DOM writes
     requestAnimationFrame(() => {
-      lockScroll(dialog);
+      lockScroll(dialog, dialog.hasAttribute('data-preserve-scroll-width') ? getScrollContainer() : undefined);
 
       dialog.showModal();
       this.dispatchEvent(new DialogOpenEvent());

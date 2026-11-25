@@ -89,10 +89,12 @@ class ServiceScopePager extends Component {
 
   #render() {
     const { controls, counter, previous, next } = this.refs;
-    if (!controls || !counter || !previous || !next) return;
+    if (!controls || !previous || !next) return;
     controls.hidden = this.#offsets.length < 2;
-    const value = `${this.#index + 1} / ${this.#offsets.length}`;
-    if (counter.textContent !== value) counter.textContent = value;
+    if (counter) {
+      const value = `${this.#index + 1} / ${this.#offsets.length}`;
+      if (counter.textContent !== value) counter.textContent = value;
+    }
     previous.setAttribute('aria-disabled', String(this.#index === 0));
     next.setAttribute('aria-disabled', String(this.#index === this.#offsets.length - 1));
   }
@@ -109,36 +111,44 @@ if (!customElements.get('service-scope-pager')) {
 }
 
 /**
- * @extends {Component<{tablist: HTMLElement, tabs: HTMLButtonElement[], panels: HTMLElement[]}>}
+ * @extends {Component<{tablist: HTMLElement, indicator?: HTMLElement, tabs: HTMLButtonElement[], panels: HTMLElement[]}>}
  */
 class ServiceScopeTabs extends Component {
   #selectedId;
+  #observer = new ResizeObserver(() => this.#syncIndicator(false));
 
   connectedCallback() {
     super.connectedCallback();
     this.#restoreSelection();
+    if (this.refs.tablist) this.#observer.observe(this.refs.tablist);
     this.addEventListener('shopify:block:select', this.#selectBlock);
   }
 
   updatedCallback() {
     super.updatedCallback();
+    this.#observer.disconnect();
     this.#restoreSelection();
+    if (this.refs.tablist) this.#observer.observe(this.refs.tablist);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    this.#observer.disconnect();
     this.removeEventListener('shopify:block:select', this.#selectBlock);
   }
 
   #restoreSelection() {
     const { tabs, tablist } = this.refs;
     if (!tabs?.length || !tablist) return;
-    this.#select(tabs.find(tab => tab.id === this.#selectedId) ?? tabs[0]);
     tablist.hidden = tabs.length < 2;
+    this.#select(tabs.find(tab => tab.id === this.#selectedId) ?? tabs[0], false);
   }
 
-  /** @param {HTMLButtonElement} tab */
-  #select(tab) {
+  /**
+   * @param {HTMLButtonElement} tab
+   * @param {boolean} [animate=true]
+   */
+  #select(tab, animate = true) {
     const { tabs, panels } = this.refs;
     this.#selectedId = tab.id;
     for (const button of tabs) {
@@ -158,6 +168,30 @@ class ServiceScopeTabs extends Component {
         const title = panel.querySelector('.service-scope__panel-title');
         if (title?.id) panel.setAttribute('aria-labelledby', title.id);
       }
+    }
+    this.#syncIndicator(animate);
+  }
+
+  /** @param {boolean} animate */
+  #syncIndicator(animate) {
+    const { tablist, indicator, tabs } = this.refs;
+    if (!tablist || !indicator || tablist.hidden) return;
+    const active = tabs?.find(button => button.id === this.#selectedId);
+    if (!active) return;
+    const listRect = tablist.getBoundingClientRect();
+    const tabRect = active.getBoundingClientRect();
+    if (!tabRect.width) return;
+    const x = tabRect.left - listRect.left - tablist.clientLeft;
+    const y = tabRect.top - listRect.top - tablist.clientTop;
+    if (!animate) indicator.style.transition = 'none';
+    indicator.style.setProperty('--tab-indicator-x', `${x}px`);
+    indicator.style.setProperty('--tab-indicator-y', `${y}px`);
+    indicator.style.setProperty('--tab-indicator-w', `${tabRect.width}px`);
+    indicator.style.setProperty('--tab-indicator-h', `${tabRect.height}px`);
+    tablist.setAttribute('data-indicator-ready', 'true');
+    if (!animate) {
+      indicator.getBoundingClientRect();
+      indicator.style.removeProperty('transition');
     }
   }
 

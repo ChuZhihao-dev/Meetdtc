@@ -1,0 +1,333 @@
+{% doc %}
+  A pinned canvas gallery and a readable catalogue sharing the section's service cards.
+  @param {section} section - The service scope section with both platforms' blocks.
+  @example
+  {% render 'service-scope-canvas', section: section %}
+{% enddoc %}
+{% render 'dialog-styles' %}
+{% assign s = section.settings %}
+{% capture catalogue %}
+  <dialog class="scope-catalogue" ref="dialog" aria-labelledby="scope-catalogue-{{ section.id }}" data-preserve-scroll-width open>
+    <header class="scope-catalogue__header">
+      <h3 id="scope-catalogue-{{ section.id }}">{{ s.heading | default: section.settings.tab_1_label | escape }}</h3>
+      <button type="button" class="button-unstyled scope-catalogue__close" on:click="/closeDialog" aria-label="{{ 'accessibility.close_dialog' | t }}">
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </button>
+    </header>
+    <div class="scope-catalogue__body">
+    {% assign shortcuts = '' %}
+    {% for number in (1..2) %}
+      {% assign tab = 'tab_' | append: number %}
+      {% assign key = tab | append: '_label' %}
+      {% liquid
+        assign platform = s[key] | strip | downcase
+        assign logo_file = ''
+        case platform
+          when 'shopify'
+            assign logo_file = 'service-category-shopify.svg'
+            assign logo_width = 38
+            assign logo_height = 43
+          when 'wordpress'
+            assign logo_file = 'service-category-wordpress.png'
+            assign logo_width = 128
+            assign logo_height = 128
+        endcase
+      %}
+      {% for block in section.blocks %}
+        {% assign group = block.settings.tab | default: 'tab_1' %}
+        {% if group != tab %}{% continue %}{% endif %}
+        {% assign b = block.settings %}
+        {% if b.heading == blank and b.description == blank and b.deliverable == blank and b.image == blank %}{% continue %}{% endif %}
+        {% capture shortcut %}<button class="scope-card-shortcut" ref="shortcuts[]" type="button" on:click="/selectService" aria-haspopup="dialog">{{ s[key] | escape }} · {{ b.heading | default: b.tag | default: s[key] | escape }}</button>{% endcapture %}
+        {% assign shortcuts = shortcuts | append: shortcut %}
+        <details ref="cards[]" class="scope-catalogue__card" {{ block.shopify_attributes }}>
+          <summary>
+            <small data-category>
+              {%- if logo_file != blank -%}
+                <img data-platform-logo src="{{ logo_file | asset_url }}" width="{{ logo_width }}" height="{{ logo_height }}" alt="{{ s[key] | escape }}" crossorigin="anonymous" loading="lazy">
+              {%- else -%}
+                {{ s[key] | escape }}
+              {%- endif -%}
+              {% if b.tag != blank %} / {{ b.tag | escape }}{% endif %}
+            </small>
+            <strong data-title tabindex="-1" id="scope-card-{{ section.id }}-{{ block.id }}">{{ b.heading | escape }}</strong>
+          </summary>
+          {% if b.image != blank %}
+            {{ b.image | image_url: width: 960 | image_tag: loading: 'lazy', widths: '480, 720, 960', sizes: '(min-width: 750px) 600px, 92vw' }}
+          {% elsif b.illustration != blank and b.illustration != 'none' %}
+            {% assign image_file = 'service-gallery-' | append: b.illustration | append: '.webp' %}
+            <span class="scope-catalogue__illustration">
+              <img src="{{ image_file | asset_url }}" width="864" height="576" loading="lazy" data-service-illustration alt="">
+            </span>
+          {% elsif b.icon != blank %}
+            {{ b.icon | image_url: width: 320 | image_tag: loading: 'lazy' }}
+          {% endif %}
+          {% if b.description != blank %}<div data-description>{{ b.description }}</div>{% endif %}
+          {% if b.deliverable != blank %}<div data-deliverable>{{ b.deliverable }}</div>{% endif %}
+          {% if b.link != blank and b.link_label != blank %}<a href="{{ b.link | escape }}">{{ b.link_label | escape }}</a>{% endif %}
+        </details>
+      {% endfor %}
+    {% endfor %}
+    </div>
+  </dialog>
+{% endcapture %}
+<service-scope-gallery id="service-gallery-{{ section.id }}" style="--scope-bg: {{ s.background | default: '#c3c3c3' }}; --scope-ink: {{ s.text_color }}; --scope-type: {{ s.font.family | escape }}, {{ s.font.fallback_families }}; --scope-illustration-ink: #5d6eea;">
+  <div class="scope-scene" ref="stage">
+    <svg class="scope-scene__band" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="scope-shopify-{{ section.id }}" patternUnits="userSpaceOnUse" width="180" height="64">
+          <image href="{{ 'service-gallery-shopify.svg' | asset_url }}" x="18" y="6" width="144" height="52" />
+        </pattern>
+      </defs>
+      <rect class="scope-scene__logo-track" width="100%" height="64" fill="url(#scope-shopify-{{ section.id }})" />
+    </svg>
+    <svg class="scope-scene__band scope-scene__band--wp" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="scope-wp-{{ section.id }}" patternUnits="userSpaceOnUse" width="180" height="64">
+          <image href="{{ 'service-gallery-wordpress.png' | asset_url }}" x="1" y="2" width="178" height="60" />
+        </pattern>
+      </defs>
+      <rect class="scope-scene__logo-track scope-scene__logo-track--wp" width="100%" height="64" fill="url(#scope-wp-{{ section.id }})" />
+    </svg>
+    <div class="scope-scene__titles">
+      {% if s.tab_1_heading != blank %}<h2 class="scope-scene__word" ref="first">{{ s.tab_1_heading | escape }}</h2>{% endif %}
+      {% if s.heading != blank %}<p class="scope-scene__caption" ref="caption">{{ s.heading | escape }}</p>{% endif %}
+      {% if s.tab_2_heading != blank %}<h2 class="scope-scene__word" ref="second">{{ s.tab_2_heading | escape }}</h2>{% endif %}
+    </div>
+    <canvas class="scope-scene__canvas" ref="canvas" aria-hidden="true"></canvas>
+    {{ shortcuts }}
+  </div>
+  {{ catalogue }}
+</service-scope-gallery>
+<script type="module" src="{{ 'service-scope-gallery.js' | asset_url }}" fetchpriority="low"></script>
+
+{% stylesheet %}
+  service-scope-gallery { display: block; position: relative; min-inline-size: 0; color: var(--scope-ink); background: var(--scope-bg); font-family: var(--scope-type); }
+  .scope-scene { position: relative; isolation: isolate; overflow: clip; padding: 4rem var(--page-margin); }
+  .scope-scene__band {
+    position: absolute;
+    z-index: -1;
+    left: 20%;
+    top: 20%;
+    width: calc(200vmax + 180px);
+    max-width: none;
+    height: 64px;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    pointer-events: none;
+  }
+  .scope-scene__band--wp { left: 80%; top: 80%; }
+  .scope-scene__logo-track { opacity: .15; animation: scope-logo-drift 15s linear infinite; }
+  .scope-scene__logo-track--wp { opacity: .14; animation-direction: reverse; animation-delay: -6s; }
+  /* One tile of travel makes both tracks loop without a visible reset. */
+  @keyframes scope-logo-drift {
+    from { transform: translateX(90px); }
+    to { transform: translateX(-90px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scope-scene__logo-track { animation: none; }
+    .scope-scene__logo-track--wp { transform: translateX(72px); }
+  }
+  .scope-scene__titles { display: grid; justify-items: center; gap: 0.8rem; text-align: center; }
+  .scope-scene__word, .scope-scene__caption, .scope-catalogue h3 { font-family: inherit; color: inherit; margin: 0; }
+  .scope-scene__word { font-size: clamp(2.8rem, 8vw, 9.375rem); font-weight: 500; line-height: .83; letter-spacing: -.075em; text-transform: uppercase; }
+  .scope-scene__caption { max-inline-size: 19ch; font-size: clamp(12px, 1.05vw, 17px); line-height: 1.07; font-weight: 500; letter-spacing: -.045em; text-transform: uppercase; }
+  .scope-scene__canvas, .scope-card-shortcut, .scope-catalogue__header button { display: none; }
+  service-scope-gallery[data-scene] { block-size: 750vh; block-size: 750dvh; }
+  [data-scene] .scope-scene { position: sticky; top: 0; height: 100vh; height: 100dvh; padding: 0; isolation: isolate; }
+  [data-scene] .scope-scene__titles { position: absolute; inset: 50% 0 auto; transform: translateY(-50%); gap: clamp(12px, 1.5vh, 20px); }
+  [data-scene] .scope-scene__word { width: max-content; white-space: nowrap; justify-self: start; }
+  [data-scene] .scope-scene__word:last-child { justify-self: end; }
+  [data-scene] .scope-scene__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  [data-scene] .scope-scene__canvas[data-over-card] { cursor: pointer; }
+  @property --scope-cursor-step {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+  @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    [data-scene] .scope-scene {
+      container-name: scope-cursor;
+      --scope-cursor-step: 0;
+      transition: --scope-cursor-step var(--animation-speed-medium) var(--animation-easing);
+    }
+    [data-scene] .scope-scene:has(> .scope-scene__canvas[data-over-card]) { --scope-cursor-step: 5; }
+    [data-scene] .scope-scene__canvas {
+      --scope-cursor-rest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 16a11 11 0 0 1 8-10.6M27 16a11 11 0 0 1-8 10.6' fill='none' stroke='%235d6eea' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.7' fill='%235d6eea' stroke='white'/%3E%3C/svg%3E") 16 16, crosshair;
+      --scope-cursor-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%235d6eea'/%3E%3Cpath d='M18 9h5v5m0-5-6 6m-3 8H9v-5m0 5 6-6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16, pointer;
+      cursor: var(--scope-cursor-frame, var(--scope-cursor-rest));
+    }
+    [data-scene] .scope-scene__canvas[data-over-card] { cursor: var(--scope-cursor-frame, var(--scope-cursor-open)); }
+    /* Each frame is a complete native pointer with the same central hotspot. */
+    @container scope-cursor style(--scope-cursor-step: 0) {
+      .scope-scene__canvas { --scope-cursor-frame: var(--scope-cursor-rest); }
+    }
+    @container scope-cursor style(--scope-cursor-step: 1) {
+      .scope-scene__canvas { --scope-cursor-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%235d6eea'/%3E%3Cpath d='M5 16a11 11 0 0 1 8-10.6M27 16a11 11 0 0 1-8 10.6' opacity='0.9' fill='none' stroke='%235d6eea' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18 9h5v5m0-5-6 6m-3 8H9v-5m0 5 6-6' opacity='0' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16, pointer; }
+    }
+    @container scope-cursor style(--scope-cursor-step: 2) {
+      .scope-scene__canvas { --scope-cursor-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='8' fill='%235d6eea'/%3E%3Cpath d='M5 16a11 11 0 0 1 8-10.6M27 16a11 11 0 0 1-8 10.6' opacity='0.7' fill='none' stroke='%235d6eea' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18 9h5v5m0-5-6 6m-3 8H9v-5m0 5 6-6' opacity='0.15' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16, pointer; }
+    }
+    @container scope-cursor style(--scope-cursor-step: 3) {
+      .scope-scene__canvas { --scope-cursor-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%235d6eea'/%3E%3Cpath d='M5 16a11 11 0 0 1 8-10.6M27 16a11 11 0 0 1-8 10.6' opacity='0.45' fill='none' stroke='%235d6eea' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18 9h5v5m0-5-6 6m-3 8H9v-5m0 5 6-6' opacity='0.45' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16, pointer; }
+    }
+    @container scope-cursor style(--scope-cursor-step: 4) {
+      .scope-scene__canvas { --scope-cursor-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13.5' fill='%235d6eea'/%3E%3Cpath d='M5 16a11 11 0 0 1 8-10.6M27 16a11 11 0 0 1-8 10.6' opacity='0.2' fill='none' stroke='%235d6eea' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18 9h5v5m0-5-6 6m-3 8H9v-5m0 5 6-6' opacity='0.75' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16, pointer; }
+    }
+    @container scope-cursor style(--scope-cursor-step: 5) {
+      .scope-scene__canvas { --scope-cursor-frame: var(--scope-cursor-open); }
+    }
+  }
+  [data-scene] .scope-card-shortcut { display: block; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; }
+  .scope-card-shortcut:not(:focus-visible) { inline-size: 1px; block-size: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; pointer-events: none; }
+  .scope-card-shortcut:focus-visible { z-index: 2; transform: translate(-50%, -50%); padding: 1em; color: var(--scope-ink); background: var(--scope-bg); }
+  .scope-catalogue[open]:not(:modal) { display: block; position: static; inset: auto; margin: 0 auto; inline-size: min(100%, 46rem); max-block-size: none; padding: 24px; border: 0; background: var(--scope-bg); color: var(--scope-ink); }
+  .scope-catalogue:modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-block-size: 80dvh;
+    overscroll-behavior: contain;
+    border: var(--style-border-popover);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    box-shadow: 0 5px 30px rgb(0 0 0 / var(--opacity-15));
+    animation: modalSlideInTop var(--animation-speed) var(--animation-easing) forwards;
+  }
+  .scope-catalogue:modal.dialog-closing { animation-name: modalSlideOutTop; }
+  .scope-catalogue__header { display: flex; justify-content: space-between; align-items: center; gap: 1em; }
+  .scope-catalogue:modal .scope-catalogue__close {
+    position: absolute;
+    inset-block-start: var(--margin-2xs);
+    inset-inline-end: var(--margin-2xs);
+    z-index: var(--layer-raised);
+    display: grid;
+    place-items: center;
+    inline-size: var(--minimum-touch-target);
+    block-size: var(--minimum-touch-target);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .scope-catalogue__close svg { inline-size: var(--icon-size-xs); block-size: var(--icon-size-xs); pointer-events: none; }
+  .scope-catalogue__card { border: 0; padding: .85em 0; }
+  .scope-catalogue__card summary { display: list-item; cursor: pointer; }
+  .scope-catalogue__card summary small { color: #575a68; font-size: 1em; margin-inline-end: .65em; }
+  .scope-catalogue .scope-catalogue__card [data-category]:has([data-platform-logo]) { display: inline-flex; align-items: center; gap: .25em; line-height: 1; }
+  .scope-catalogue__card [data-platform-logo] { display: block; width: auto; height: 1.12em; }
+  .scope-catalogue__card > :is(img, .scope-catalogue__illustration) { display: block; inline-size: min(100%, 26rem); height: auto; margin-block: 1em; }
+  .scope-catalogue__illustration { background: var(--scope-illustration-ink); isolation: isolate; overflow: hidden; }
+  .scope-catalogue__illustration img { display: block; width: 100%; height: auto; filter: grayscale(1) brightness(1.05); mix-blend-mode: screen; }
+  .scope-catalogue:modal[data-single] { width: min(920px, 90vw); padding: 0; overflow: hidden; }
+  .scope-catalogue:modal .scope-catalogue__body { max-block-size: calc(80dvh - 2px); padding: clamp(22px, 3vw, 44px); overflow: auto; overscroll-behavior: contain; }
+  .scope-catalogue[data-single] .scope-catalogue__header { justify-content: end; }
+  .scope-catalogue[data-single] .scope-catalogue__header h3,
+  .scope-catalogue[data-single] .scope-catalogue__card:not([open]) { display: none; }
+  .scope-catalogue[data-single] .scope-catalogue__card { border: 0; display: flow-root; padding: 0; }
+  .scope-catalogue[data-single] summary { display: block; padding-inline-end: var(--minimum-touch-target); cursor: default; }
+  .scope-catalogue[data-single] summary small { display: block; font-size: 12px; margin-bottom: 8px; }
+  .scope-catalogue[data-single] summary strong { display: block; font-size: clamp(26px, 3vw, 42px); line-height: 1.1; letter-spacing: -.045em; }
+  .scope-catalogue:modal [data-title]:focus { outline: none; }
+  .scope-catalogue[data-single] .scope-catalogue__card > :is(img, .scope-catalogue__illustration) { float: inline-end; width: 34%; margin: 20px 0 12px 5%; border-radius: 6px; }
+  .scope-catalogue[data-single] [data-description], .scope-catalogue[data-single] [data-deliverable] { font-size: 18px; line-height: 1.55; }
+  .scope-catalogue[data-single] [data-description] { padding-block-start: clamp(var(--gap-xl), 3vw, 2rem); }
+  .scope-catalogue[data-single] [data-deliverable] strong { display: inline-block; margin-block-start: .35em; }
+  @media (max-width: 749px) {
+    service-scope-gallery[data-scene] { block-size: 550svh; }
+    [data-scene] .scope-scene { height: 100svh; }
+    .scope-scene__word { font-size: clamp(2.5rem, 10vw, 4.5rem); }
+    .scope-scene__band { transform: translate(-50%, -50%) rotate(-45deg) scale(.8); opacity: .72; }
+    .scope-catalogue:modal[data-single] {
+      inset: auto 0 0;
+      margin: 0 auto;
+      width: 100%;
+      height: auto;
+      max-height: 88svh;
+      border-radius: var(--style-border-radius-popover) var(--style-border-radius-popover) 0 0;
+    }
+    .scope-catalogue:modal .scope-catalogue__body {
+      max-block-size: calc(88svh - 2px);
+      padding: 2rem max(1.25rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+    }
+    .scope-catalogue[data-single] .scope-catalogue__card > :is(img, .scope-catalogue__illustration) { float: none; width: min(70%, 18rem); margin: 1rem 0; }
+    .scope-catalogue[data-single] summary strong { font-size: 1.375rem; }
+    .scope-catalogue[data-single] [data-description] { font-size: .875rem; }
+    .scope-catalogue[data-single] [data-deliverable] { font-size: 1rem; }
+  }
+
+  /* The canvas takes the selected mesh to this exact box before the HTML takes over. */
+  .scope-catalogue[data-flight]:modal[data-single] {
+    --scope-flight: 0;
+    --scope-card-width: min(920px, 92vw, 114.2857dvh);
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    width: var(--scope-card-width);
+    height: calc(var(--scope-card-width) * .7);
+    max-width: none;
+    max-height: none;
+    container-type: inline-size;
+    border-radius: var(--style-border-radius-popover);
+    opacity: 0;
+    animation: none;
+  }
+  .scope-catalogue[data-flight][data-detail-face]:modal { opacity: 1; }
+  .scope-catalogue[data-flight]:modal::backdrop {
+    background: transparent;
+    backdrop-filter: brightness(calc(1 - clamp(0, (var(--scope-flight, 0) - .72) / .28, 1) * .25));
+    opacity: 1;
+    animation: none;
+    transition: none;
+  }
+  .scope-catalogue[data-flight]:modal .scope-catalogue__body {
+    height: 100%;
+    max-block-size: none;
+    padding: 0;
+    scrollbar-width: none;
+  }
+  .scope-catalogue[data-flight] .scope-catalogue__card[open] {
+    position: relative;
+    padding: 4.444cqw;
+  }
+  .scope-catalogue[data-flight] summary:has(> .scope-catalogue__poster-heading) { padding: 0; }
+  .scope-catalogue[data-flight] summary:has(> .scope-catalogue__poster-heading) > :is(small, strong) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .scope-catalogue__poster-heading {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+  .scope-catalogue[data-flight] .scope-catalogue__close {
+    opacity: clamp(0, calc((var(--scope-flight) - .72) / .14), 1);
+  }
+  .scope-catalogue[data-flight] .scope-catalogue__card[open] > :is(img, .scope-catalogue__illustration) {
+    float: right;
+    width: var(--scope-art-width, 34cqw);
+    height: var(--scope-art-height, auto);
+    max-width: 100%;
+    margin: max(0px, calc(70cqw - 4.444cqw - var(--scope-art-height, 0px) - var(--scope-copy-top, 0px))) 0 0 1em;
+    shape-outside: border-box;
+    shape-margin: .7em;
+    border-radius: 0;
+    object-fit: contain;
+  }
+  .scope-catalogue[data-flight] .scope-catalogue__illustration img {
+    height: 100%;
+    object-fit: cover;
+  }
+  .scope-catalogue[data-flight] .scope-catalogue__card[open] > :is([data-description], [data-deliverable], a) {
+    --reveal: clamp(0, calc((var(--scope-flight) - var(--reveal-start, .78)) * 9), 1);
+    opacity: var(--reveal);
+    transform: translateY(calc((1 - var(--reveal)) * 8px));
+  }
+  .scope-catalogue[data-flight] :is([data-deliverable], .scope-catalogue__card > a) { --reveal-start: .86; }
+{% endstylesheet %}

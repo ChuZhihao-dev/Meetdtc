@@ -338,6 +338,7 @@
       "block_order": [
         "disclosures_g9mWze"
       ],
+      "disabled": true,
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
@@ -909,6 +910,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Affiliate Program Audit & Growth Strategy",
             "description": "<p>We assess your existing program or launch readiness, customer journey, and commercial goals. You receive a prioritized roadmap with opportunities, recommended actions, and measures of success.</p>",
             "deliverable": "",
@@ -921,6 +923,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Platform Selection & Program Setup",
             "description": "<p>We evaluate affiliate marketing platforms requirements and support affiliate program configuration, application criteria, and partner terms. You receive a setup plan and launch checklist tailored to your business.</p>",
             "deliverable": "",
@@ -933,6 +936,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Tracking & Measurement Coordination",
             "description": "<p>We work with your affiliate tracking platform and technical teams to define tracking requirements and validate key conversion events. You receive a measurement plan and documented validation findings.</p>",
             "deliverable": "",
@@ -945,6 +949,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Partner Research & Recruitment",
             "description": "<p>We identify relevant publishers, creators, and other affiliate partners across suitable affiliate networks, then manage outreach and applications. You receive a qualified prospect pipeline and recruitment updates.</p>",
             "deliverable": "",
@@ -957,6 +962,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Partner Onboarding & Activation",
             "description": "<p>We guide approved partners through your program, offers, and promotional resources. You receive an onboarding pack and activation plan designed to turn sign-ups into active partnerships.</p>",
             "deliverable": "",
@@ -969,6 +975,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Commission & Incentive Planning",
             "description": "<p>We develop commission recommendations and promotional incentives around your margins and objectives. You receive a proposed commission structure with clear eligibility and performance criteria.</p>",
             "deliverable": "",
@@ -981,6 +988,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Campaign & Content Coordination",
             "description": "<p>We coordinate partner briefs, promotional calendars, and asset requirements for launches and seasonal campaigns. You receive a campaign plan and partner-ready promotional guidance.</p>",
             "deliverable": "",
@@ -993,6 +1001,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Partner Quality & Program Monitoring",
             "description": "<p>We review partner activity against agreed program rules and flag concerns for action. You receive monitoring findings and recommendations to help protect your brand and budget.</p>",
             "deliverable": "",
@@ -1005,6 +1014,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Performance Reporting & Optimization",
             "description": "<p>We analyze partner activity, conversions, revenue, and program costs. You receive performance reports with clear findings, priorities, and recommended next steps.</p>",
             "deliverable": "",
@@ -1027,6 +1037,7 @@
       "name": "t:service_scope.name",
       "settings": {
         "layout": "standard",
+        "scroll_gallery": false,
         "eyebrow": "SERVICE SCOPE",
         "heading": "What Is Included",
         "description": "<p>End-to-end affiliate marketing program support, from strategy and setup to partner development and ongoing optimization.</p>",
@@ -1041,6 +1052,7 @@
         "font": "montserrat_n4",
         "text_color": "#000000",
         "card_heading_color": "#241c52",
+        "accent_color": "#5b34c6",
         "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
         "background": "rgba(230, 236, 255, 0.6\n)",
         "card_background": "#ffffff",

@@ -341,6 +341,9 @@ const scrollLockOwners = new Set();
 /** @type {MutationObserver | undefined} */
 let scrollLockObserver;
 
+/** @type {(() => void) | undefined} */
+let restoreScrollPadding;
+
 function pruneDisconnectedScrollLockOwners() {
   for (const owner of scrollLockOwners) {
     if (!owner.isConnected) {
@@ -364,6 +367,8 @@ function syncScrollLock() {
   }
 
   document.documentElement.removeAttribute('scroll-lock');
+  restoreScrollPadding?.();
+  restoreScrollPadding = undefined;
   scrollLockObserver?.disconnect();
   scrollLockObserver = undefined;
 }
@@ -371,10 +376,24 @@ function syncScrollLock() {
 /**
  * Locks root scrolling for an owning element.
  * @param {Element} owner - The element that owns the scroll lock.
+ * @param {Element} [scroller] - Reserve the gutter released when this scroll container locks.
  */
-export function lockScroll(owner) {
+export function lockScroll(owner, scroller) {
+  const before = scroller?.clientWidth;
   scrollLockOwners.add(owner);
   syncScrollLock();
+  if (!scroller || !before || restoreScrollPadding) return;
+
+  // Measure the space actually released. Overlay scrollbars and stable gutters release none.
+  const gutter = scroller.clientWidth - before;
+  const page = scroller === document.scrollingElement ? document.body : scroller;
+  if (gutter <= 0 || !(page instanceof HTMLElement)) return;
+  const property = 'padding-inline-end';
+  const original = page.style.getPropertyValue(property);
+  const priority = page.style.getPropertyPriority(property);
+  const padding = parseFloat(getComputedStyle(page).paddingInlineEnd);
+  page.style.setProperty(property, `${padding + gutter}px`, priority);
+  restoreScrollPadding = () => page.style.setProperty(property, original, priority);
 }
 
 /**

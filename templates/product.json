@@ -879,6 +879,7 @@
         "store_setup": {
           "type": "card",
           "settings": {
+            "illustration": "store",
             "tab": "tab_1",
             "tag": "Launch",
             "heading": "New store setup",
@@ -891,6 +892,7 @@
         "card_ETxkQz": {
           "type": "card",
           "settings": {
+            "illustration": "theme",
             "tab": "tab_1",
             "tag": "Redesign",
             "heading": "Storefront & theme customization",
@@ -903,6 +905,7 @@
         "card_wKwRVy": {
           "type": "card",
           "settings": {
+            "illustration": "markets",
             "tab": "tab_1",
             "tag": "Expand",
             "heading": "Internationalization & Shopify Markets",
@@ -915,6 +918,7 @@
         "card_jTHQUi": {
           "type": "card",
           "settings": {
+            "illustration": "migration",
             "tab": "tab_1",
             "tag": "Migrate",
             "heading": "Platform migration",
@@ -927,6 +931,7 @@
         "checkout_accounts": {
           "type": "card",
           "settings": {
+            "illustration": "checkout",
             "tab": "tab_1",
             "tag": "Extend",
             "heading": "Checkout & customer account customization",
@@ -939,6 +944,7 @@
         "shopify_functions": {
           "type": "card",
           "settings": {
+            "illustration": "functions",
             "tab": "tab_1",
             "tag": "Customize rules",
             "heading": "Shopify Functions",
@@ -951,6 +957,7 @@
         "card_HJg9Ee": {
           "type": "card",
           "settings": {
+            "illustration": "leads",
             "tab": "tab_2",
             "tag": "Launch",
             "heading": "Business & lead generation websites",
@@ -963,6 +970,7 @@
         "theme_blocks": {
           "type": "card",
           "settings": {
+            "illustration": "blocks",
             "tab": "tab_2",
             "tag": "Design",
             "heading": "Theme & block development",
@@ -975,6 +983,7 @@
         "card_xg8a6q": {
           "type": "card",
           "settings": {
+            "illustration": "publish",
             "tab": "tab_2",
             "tag": "Publish",
             "heading": "Content & multilingual websites",
@@ -987,6 +996,7 @@
         "card_nMqphe": {
           "type": "card",
           "settings": {
+            "illustration": "commerce",
             "tab": "tab_2",
             "tag": "Sell",
             "heading": "WooCommerce setup & customization",
@@ -999,6 +1009,7 @@
         "website_migration": {
           "type": "card",
           "settings": {
+            "illustration": "redesign",
             "tab": "tab_2",
             "tag": "Migrate",
             "heading": "Website redesign & migration",
@@ -1011,6 +1022,7 @@
         "form_integrations": {
           "type": "card",
           "settings": {
+            "illustration": "crm",
             "tab": "tab_2",
             "tag": "Integrate",
             "heading": "Forms, plugins & system integrations",
@@ -1038,22 +1050,17 @@
       "name": "Service scope",
       "settings": {
         "layout": "carousel",
-        "eyebrow": "SERVICE SCOPE",
+        "scroll_gallery": true,
         "heading": "What We Build with Shopify & WordPress",
-        "description": "",
         "tab_1_label": "Shopify",
-        "tab_1_heading": "D2C ecommerce design & development",
-        "tab_1_description": "<p>Launch a store, improve the way shoppers browse and buy, or enter a new market. Explore what we can build with Shopify and Shopify Plus.</p>",
-        "tab_1_note": "",
+        "tab_1_heading": "D2C ecommerce",
         "tab_2_label": "WordPress",
-        "tab_2_heading": "Brand website design & development",
-        "tab_2_description": "<p>Showcase your brand and products on a site your team can update. We use WordPress for content and enquiries, with WooCommerce when you also need to sell online.</p>",
-        "tab_2_note": "",
+        "tab_2_heading": "Brand website",
         "font": "montserrat_n4",
-        "text_color": "#000000",
+        "text_color": "#353535",
         "card_heading_color": "#241c52",
         "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
-        "background": "rgba(230, 236, 255, 0.6\n)",
+        "background": "#f7f6f2",
         "card_background": "#ffffff",
         "card_opacity": 58,
         "card_border": "#ffffff",

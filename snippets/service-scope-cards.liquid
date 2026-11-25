@@ -3,6 +3,9 @@
   @param {section} section - The service scope section.
   @param {string} [tab_id] - Tab category to show in the carousel.
   @param {string} [heading] - Accessible carousel name.
+  @param {string} [panel_heading] - Visible heading for the tab panel.
+  @param {string} [panel_heading_id] - ID attribute for the panel heading.
+  @param {string} [panel_description] - Optional rich text description for the tab panel.
   @example
   {% render 'service-scope-cards', section: section %}
 {% enddoc %}
@@ -40,9 +43,9 @@
         {% endif %}
       {% endcapture %}
       {% if tab_id %}
-        <slideshow-slide class="service-scope__card" ref="slides[]" slide-id="{{ block.id }}" {% if section.settings.enable_reveal %}data-reveal{% endif %} {{ block.shopify_attributes }}>
-          {{ card_content }}
-        </slideshow-slide>
+          <slideshow-slide class="service-scope__card" ref="slides[]" slide-id="{{ block.id }}" {% if section.settings.enable_reveal %}data-reveal{% endif %} {{ block.shopify_attributes }}>
+            {{ card_content }}
+          </slideshow-slide>
       {% else %}
         <li class="service-scope__card" {% if section.settings.enable_reveal %}data-reveal{% endif %} {{ block.shopify_attributes }}>{{ card_content }}</li>
       {% endif %}
@@ -52,16 +55,29 @@
 {% if card_count > 0 %}
   {% if tab_id %}
     <service-scope-pager>
+      {% if panel_heading != blank or panel_description != blank or card_count > 1 %}
+        <div class="service-scope__panel-header">
+          {% if panel_heading != blank or panel_description != blank %}
+            <div class="service-scope__panel-intro">
+              {% if panel_heading != blank %}
+                <h3 class="service-scope__panel-title" id="{{ panel_heading_id }}" {% if section.settings.enable_reveal %}data-reveal{% endif %}>{{ panel_heading | escape }}</h3>
+              {% endif %}
+              {% if panel_description != blank %}
+                <div class="service-scope__panel-copy" {% if section.settings.enable_reveal %}data-reveal{% endif %}>{{ panel_description }}</div>
+              {% endif %}
+            </div>
+          {% endif %}
+          {% if card_count > 1 %}
+            <div ref="controls" class="service-scope__pagination" {% if section.settings.enable_reveal %}data-reveal{% endif %} hidden>
+              {% render 'slideshow-arrow', action: 'previous', icon_shape: 'circle' %}
+              {% render 'slideshow-arrow', action: 'next', icon_shape: 'circle' %}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
       {% capture carousel_attributes %}role="group" aria-label="{{ heading | default: section.id | escape }}"{% endcapture %}
       {% render 'slideshow', class: 'service-scope__carousel', slides: cards,
         slide_count: card_count, slide_position: 'stretch', infinite: false, attributes: carousel_attributes %}
-      {% if card_count > 1 %}
-        <div ref="controls" class="service-scope__pagination" {% if section.settings.enable_reveal %}data-reveal{% endif %} hidden>
-          {% render 'slideshow-arrow', action: 'previous', icon_shape: 'circle' %}
-          <output ref="counter" aria-live="polite" aria-atomic="true"></output>
-          {% render 'slideshow-arrow', action: 'next', icon_shape: 'circle' %}
-        </div>
-      {% endif %}
     </service-scope-pager>
   {% else %}
     <ul class="service-scope__grid" role="list">{{ cards }}</ul>

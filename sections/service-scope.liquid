@@ -17,6 +17,9 @@
   endif
 %}
 {% render 'custom-section-fonts', font: s.font %}
+{% if carousel_layout and s.scroll_gallery %}
+  {% render 'service-scope-canvas', section: section %}
+{% else %}
 {% if s.enable_reveal %}
   {% render 'scroll-reveal-styles' %}
   <script src="{{ 'scroll-reveal.js' | asset_url }}" type="module" fetchpriority="low"></script>
@@ -28,6 +31,7 @@
     --service-scope-font: {{ s.font.family | escape }}, {{ s.font.fallback_families }};
     --service-scope-text: {{ s.text_color }};
     --service-scope-card-heading: {{ s.card_heading_color | default: s.text_color }};
+    --service-scope-accent: {{ s.accent_color | default: '#5B34C6' }};
     --service-scope-gradient: {{ s.heading_gradient | default: s.text_color }};
     --service-scope-card-background: {{ s.card_background | color_modify: 'alpha', card_alpha }};
     --service-scope-card-border: {{ s.card_border }};
@@ -68,8 +72,19 @@
                 assign label = 'WordPress'
               endif
             endif
+            assign panel_heading = s[heading_key] | default: label
+            assign panel_title_id = 'scope-title-' | append: section.id | append: '-' | append: tab_id
           %}
-          {% capture cards %}{% render 'service-scope-cards', section: section, tab_id: tab_id, heading: label %}{% endcapture %}
+          {% capture cards %}
+            {% render 'service-scope-cards',
+              section: section,
+              tab_id: tab_id,
+              heading: label,
+              panel_heading: panel_heading,
+              panel_heading_id: panel_title_id,
+              panel_description: s[description_key]
+            %}
+          {% endcapture %}
           {% assign cards = cards | strip %}
           {% if cards == blank %}{% continue %}{% endif %}
           {% capture button %}
@@ -80,9 +95,7 @@
           {% endcapture %}
           {% assign tab_buttons = tab_buttons | append: button %}
           <div class="service-scope__panel" ref="panels[]" id="scope-panel-{{ section.id }}-{{ tab_id }}"
-            aria-labelledby="scope-title-{{ section.id }}-{{ tab_id }}">
-            <h3 class="service-scope__panel-title" id="scope-title-{{ section.id }}-{{ tab_id }}" {% if s.enable_reveal %}data-reveal{% endif %}>{{ s[heading_key] | default: label | escape }}</h3>
-            {% if s[description_key] != blank %}<div class="service-scope__panel-copy" {% if s.enable_reveal %}data-reveal{% endif %}>{{ s[description_key] }}</div>{% endif %}
+            aria-labelledby="{{ panel_title_id }}">
             {{ cards }}
             {% if s[note_key] != blank %}<div class="service-scope__note" {% if s.enable_reveal %}data-reveal{% endif %}>{{ s[note_key] }}</div>{% endif %}
           </div>
@@ -90,7 +103,7 @@
       {% endcapture %}
       {% if tab_buttons != blank %}
         <service-scope-tabs>
-          <div class="service-scope__tabs" ref="tablist" role="tablist" aria-label="{{ s.heading | default: s.eyebrow | default: section.id | escape }}" {% if s.enable_reveal %}data-reveal{% endif %} hidden>{{ tab_buttons }}</div>
+          <div class="service-scope__tabs" ref="tablist" role="tablist" aria-label="{{ s.heading | default: s.eyebrow | default: section.id | escape }}" {% if s.enable_reveal %}data-reveal{% endif %} hidden><span class="service-scope__tab-indicator" ref="indicator" aria-hidden="true"></span>{{ tab_buttons }}</div>
           {{ tab_panels }}
         </service-scope-tabs>
         <script type="module" src="{{ 'service-scope-tabs.js' | asset_url }}" fetchpriority="low"></script>
@@ -100,6 +113,7 @@
     {% endif %}
   </div>
 </scroll-reveal-component>
+{% endif %}
 {% stylesheet %}
   .service-scope__background {
     position: absolute;
@@ -277,39 +291,73 @@
     .service-scope .service-scope__card-heading + .service-scope__card-description { margin-block-start: 12px; }
     .service-scope--included .service-scope__card-heading + .service-scope__card-description { margin-block-start: 0; }
   }
-  service-scope-tabs { display: block; margin-block-start: var(--service-scope-row-gap); }
+  service-scope-tabs { display: block; margin-block-start: calc(var(--service-scope-row-gap) + 4px); }
   .service-scope__tabs {
-    display: flex;
+    position: relative;
+    display: inline-flex;
     flex-wrap: wrap;
-    gap: var(--gap-lg);
-    border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    gap: 4px;
+    max-inline-size: 100%;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--service-scope-card-background), rgba(255, 255, 255, 0.55) 55%);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 6px 20px -10px color-mix(in srgb, var(--service-scope-accent) 20%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
   .service-scope__tabs[hidden], .service-scope__panel[hidden] { display: none; }
+  .service-scope__tab-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    inline-size: var(--tab-indicator-w, 0px);
+    block-size: var(--tab-indicator-h, 0px);
+    border-radius: 999px;
+    background: var(--service-scope-gradient);
+    box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--service-scope-accent) 52%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    transform: translate3d(var(--tab-indicator-x, 0px), var(--tab-indicator-y, 0px), 0);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      inline-size 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      block-size 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease;
+  }
+  .service-scope__tabs[data-indicator-ready] .service-scope__tab-indicator { opacity: 1; }
   .service-scope__tabs button {
     position: relative;
-    padding: var(--padding-xs) var(--padding-sm);
+    z-index: 1;
+    padding: 10px 24px;
     min-block-size: var(--minimum-touch-target);
     border: 0;
-    border-block-end: 3px solid transparent;
+    border-radius: 999px;
     background: transparent;
-    color: inherit;
+    color: color-mix(in srgb, var(--service-scope-text) 62%, transparent);
     font: inherit;
+    font-size: 15px;
     font-weight: 600;
+    line-height: 1.2;
     cursor: pointer;
     overflow-wrap: anywhere;
+    transition: color 0.3s var(--ease-out-cubic),
+      background-color var(--animation-speed) var(--ease-out-cubic);
   }
-  .service-scope__tabs button::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: -3px;
-    block-size: 3px;
-    background: currentColor;
-    opacity: 0;
-    transform: scaleX(0);
-    transition: transform var(--animation-speed-slow) var(--ease-out-cubic), opacity var(--animation-speed-slow) var(--ease-out-cubic);
+  @media (hover: hover) and (pointer: fine) {
+    .service-scope__tabs button:hover:not([aria-selected='true']) {
+      color: var(--service-scope-accent);
+    }
   }
-  .service-scope__tabs button[aria-selected='true']::after { opacity: 1; transform: scaleX(1); }
+  .service-scope__tabs button[aria-selected='true'] {
+    color: #fff;
+  }
+  .service-scope__tabs:not([data-indicator-ready]) button[aria-selected='true'] {
+    background: var(--service-scope-gradient);
+    box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--service-scope-accent) 50%, transparent);
+  }
   .service-scope__panel[role='tabpanel']:not([hidden]) {
     animation: service-scope-panel-enter calc(var(--animation-speed-slow) * 1.5) var(--ease-out-cubic);
   }
@@ -317,14 +365,33 @@
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .service-scope__tabs button::after { transition: none; }
-    .service-scope__panel[role='tabpanel']:not([hidden]) { animation: none; }
-  }
-  .service-scope__tabs button:focus-visible, .service-scope__panel:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .service-scope__tabs button:focus-visible, .service-scope__panel:focus-visible { outline: 2px solid var(--service-scope-accent); outline-offset: 2px; }
   .service-scope__panel { margin-block-start: var(--gap-lg); }
-  .service-scope__panel-title { margin: 0; font-family: inherit; color: inherit; font-size: clamp(1.125rem, 2vw, 1.5rem); overflow-wrap: anywhere; }
-  .service-scope__panel-copy { max-inline-size: 78ch; line-height: 1.5; overflow-wrap: anywhere; }
+  .service-scope__panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--gap-md) var(--gap-lg);
+  }
+  .service-scope__panel-intro { flex: 1 1 26rem; min-width: 0; }
+  .service-scope__panel-title {
+    margin: 0;
+    font-family: inherit;
+    color: var(--service-scope-text);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .service-scope__panel-copy {
+    max-inline-size: 68ch;
+    color: color-mix(in srgb, var(--service-scope-text) 68%, transparent);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
   .service-scope__panel-copy > :first-child { margin-block-start: var(--gap-xs); }
   .service-scope__panel-copy > :last-child { margin-block-end: 0; }
   .service-scope__carousel {
@@ -332,8 +399,12 @@
     margin-block-start: var(--service-scope-row-gap);
   }
   .service-scope__carousel > slideshow-container { background: transparent; }
-  /* Cards start 24px lower during reveal. Keep vertical gestures scrolling the page. */
-  .service-scope__carousel slideshow-slides { overflow-y: hidden; }
+  /* Reserve vertical breathing room so hover lift and shadow stay unclipped while keeping vertical gestures scrolling the page. */
+  .service-scope__carousel slideshow-slides {
+    overflow-y: hidden;
+    padding-block: 8px 22px;
+    margin-block: -8px -22px;
+  }
   /* Each panel has its own entrance sequence, independent of the preceding tab's cards. */
   .service-scope.reveal-ready .service-scope__panel [data-reveal] { transition-delay: 0s; }
   .service-scope.reveal-ready .service-scope__panel-copy[data-reveal] { transition-delay: 75ms; }
@@ -346,45 +417,189 @@
   .service-scope__carousel .service-scope__card {
     --service-scope-per-page: 3;
     --slide-width: calc((100% - (var(--service-scope-per-page) - 1) * var(--slideshow-gap)) / var(--service-scope-per-page));
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: var(--gap-sm);
+    gap: 14px;
+    padding: 26px 24px 24px;
     scroll-snap-align: start;
     content-visibility: visible;
-    translate: none;
-    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: linear-gradient(
+      138deg,
+      color-mix(in srgb, var(--service-scope-card-background), rgba(255, 255, 255, 0.78) 42%) 0%,
+      color-mix(in srgb, var(--service-scope-card-background), rgba(255, 255, 255, 0.34) 24%) 100%
+    );
+    backdrop-filter: blur(18px) saturate(125%);
+    -webkit-backdrop-filter: blur(18px) saturate(125%);
+    box-shadow:
+      0 14px 34px -18px color-mix(in srgb, var(--service-scope-accent) 22%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -1px 0 color-mix(in srgb, var(--service-scope-accent) 8%, transparent);
+    transition-property: opacity, transform, translate, background-color, border-color, box-shadow;
+    transition-duration: var(--text-reveal-duration, 0.6s), var(--text-reveal-duration, 0.6s), var(--animation-speed-slow), var(--animation-speed-slow), var(--animation-speed-slow), var(--animation-speed-slow);
+    transition-timing-function: var(--ease-out-cubic);
   }
-  .service-scope__carousel .service-scope__card-heading { min-block-size: 0; }
-  .service-scope__carousel .service-scope__card-heading + .service-scope__card-description { margin-block-start: 0; line-height: 1.5; }
-  .service-scope__tag { margin: 0; font-size: var(--font-size--sm); font-weight: 600; }
+  .service-scope__carousel .service-scope__card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: linear-gradient(128deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.08) 38%, transparent 62%);
+    pointer-events: none;
+  }
+  .service-scope__carousel .service-scope__card > * {
+    position: relative;
+    z-index: 1;
+  }
+  .service-scope__carousel .service-scope__card:has(:focus-visible) {
+    translate: 0 -4px;
+    border-color: color-mix(in srgb, var(--service-scope-accent) 34%, #fff);
+    box-shadow:
+      0 20px 40px -20px color-mix(in srgb, var(--service-scope-accent) 32%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      inset 0 -1px 0 color-mix(in srgb, var(--service-scope-accent) 14%, transparent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .service-scope__carousel .service-scope__card:hover {
+      translate: 0 -4px;
+      border-color: color-mix(in srgb, var(--service-scope-accent) 34%, #fff);
+      box-shadow:
+        0 20px 40px -20px color-mix(in srgb, var(--service-scope-accent) 32%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -1px 0 color-mix(in srgb, var(--service-scope-accent) 14%, transparent);
+    }
+  }
+  .service-scope__carousel .service-scope__card-heading {
+    min-block-size: 0;
+    color: var(--service-scope-text);
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  .service-scope__carousel .service-scope__card-heading + .service-scope__card-description {
+    margin-block-start: 0;
+    color: color-mix(in srgb, var(--service-scope-text) 68%, transparent);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .service-scope__tag {
+    align-self: flex-start;
+    margin: 0;
+    padding: 4px 11px;
+    border: 1px solid color-mix(in srgb, var(--service-scope-accent) 16%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--service-scope-accent) 9%, #fff);
+    color: var(--service-scope-accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
   .service-scope__deliverable {
     margin-block-start: auto;
-    padding-block-start: var(--padding-sm);
-    border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-    font-size: var(--font-size--sm);
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: max(8px, calc(var(--service-scope-card-radius, 13px) - 4px));
+    background: color-mix(in srgb, var(--service-scope-accent) 5%, rgba(255, 255, 255, 0.45));
+    color: color-mix(in srgb, var(--service-scope-text) 72%, transparent);
+    font-size: 13.5px;
     line-height: 1.5;
+  }
+  .service-scope__deliverable strong {
+    display: inline-block;
+    margin-block-end: 2px;
+    color: var(--service-scope-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
   .service-scope__deliverable > :first-child, .service-scope__note > :first-child { margin-block-start: 0; }
   .service-scope__deliverable > :last-child, .service-scope__note > :last-child { margin-block-end: 0; }
-  .service-scope__note { margin-block-start: var(--gap-md); font-size: var(--font-size--sm); line-height: 1.5; overflow-wrap: anywhere; }
+  .service-scope__note {
+    margin-block-start: var(--gap-md);
+    color: color-mix(in srgb, var(--service-scope-text) 68%, transparent);
+    font-size: var(--font-size--sm);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
   service-scope-pager { display: block; }
   .service-scope__pagination {
-    display: grid;
-    grid-template-columns: var(--minimum-touch-target) 6rem var(--minimum-touch-target);
+    display: inline-flex;
     align-items: center;
-    justify-content: end;
-    margin-block-start: var(--gap-sm);
+    gap: 10px;
+    flex-shrink: 0;
   }
   .service-scope__pagination[hidden] { display: none; }
-  .service-scope__pagination output { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .service-scope__pagination button { inline-size: var(--minimum-touch-target); block-size: var(--minimum-touch-target); padding: var(--padding-xs); }
-  .service-scope__pagination button[aria-disabled='true'] { opacity: 0.45; cursor: default; }
+  .service-scope__pagination button.slideshow-control {
+    inline-size: var(--minimum-touch-target);
+    block-size: var(--minimum-touch-target);
+    padding: var(--padding-xs);
+    border: 1px solid color-mix(in srgb, var(--service-scope-accent) 18%, transparent);
+    background-color: color-mix(in srgb, var(--service-scope-card-background), #fff 72%);
+    color: var(--service-scope-accent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px -3px color-mix(in srgb, var(--service-scope-accent) 14%, transparent);
+    transition: background-color var(--animation-speed) var(--ease-out-cubic),
+      border-color var(--animation-speed) var(--ease-out-cubic),
+      color var(--animation-speed) var(--ease-out-cubic),
+      box-shadow var(--animation-speed) var(--ease-out-cubic),
+      transform var(--animation-speed) var(--ease-out-cubic),
+      opacity var(--animation-speed) var(--ease-out-cubic);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .service-scope__pagination button.slideshow-control:hover:not([aria-disabled='true']) {
+      background: var(--service-scope-gradient);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--service-scope-accent) 50%, transparent);
+      transform: translateY(-1px);
+    }
+  }
+  .service-scope__pagination button.slideshow-control[aria-disabled='true'] {
+    opacity: 0.35;
+    cursor: default;
+    box-shadow: none;
+  }
   .service-scope__carousel:not(:defined) slideshow-slides { flex-wrap: wrap; overflow: visible; }
   @container (max-width: 900px) {
     .service-scope__carousel .service-scope__card { --service-scope-per-page: 2; }
   }
   @container (max-width: 560px) {
-    .service-scope__carousel .service-scope__card { --service-scope-per-page: 1; }
+    .service-scope__carousel .service-scope__card {
+      --service-scope-per-page: 1;
+      --slide-width: 86%;
+    }
+  }
+  @media screen and (max-width: 749px) {
+    .service-scope__tabs { width: fit-content; }
+    .service-scope__tabs button { padding: 8px 18px; font-size: 14px; }
+    .service-scope__panel-header { gap: var(--gap-sm); }
+    .service-scope__panel-copy { font-size: 14px; }
+    .service-scope__pagination { margin-inline-start: auto; }
+    .service-scope .service-scope__carousel .service-scope__card { padding: 20px; gap: 14px; }
+    .service-scope .service-scope__carousel .service-scope__card-heading { font-size: 17px; line-height: 1.35; }
+    .service-scope .service-scope__carousel .service-scope__card-description { font-size: 14px; line-height: 1.55; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .service-scope__tab-indicator { transition: none; }
+    .service-scope__tabs button,
+    .service-scope__pagination button.slideshow-control,
+    .service-scope__pagination button.slideshow-control:hover,
+    .service-scope__carousel .service-scope__card,
+    .service-scope__carousel .service-scope__card:hover,
+    .service-scope__carousel .service-scope__card:has(:focus-visible) { transition: none; translate: none; transform: none; }
+    .service-scope__panel[role='tabpanel']:not([hidden]) { animation: none; }
+  }
+  @media (forced-colors: active) {
+    .service-scope__tabs { border-color: CanvasText; }
+    .service-scope__tabs button[aria-selected='true'] { outline: 2px solid Highlight; }
+    .service-scope__tag, .service-scope__deliverable { border: 1px solid CanvasText; }
+    .service-scope__pagination button.slideshow-control { border-color: CanvasText; }
   }
 {% endstylesheet %}
 
@@ -420,10 +635,18 @@
       "default": "standard"
     },
     {
+      "type": "checkbox",
+      "id": "scroll_gallery",
+      "label": "t:service_scope.scroll_gallery",
+      "default": false,
+      "visible_if": "{{ section.settings.layout == 'carousel' }}"
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "t:service_scope.eyebrow",
-      "default": "SERVICE SCOPE"
+      "default": "SERVICE SCOPE",
+      "visible_if": "{{ section.settings.layout != 'carousel' or section.settings.scroll_gallery == false }}"
     },
     {
       "type": "text",
@@ -435,7 +658,8 @@
       "type": "richtext",
       "id": "description",
       "label": "t:service_scope.description",
-      "default": "<p>A monular scope tailored to each service, growth priarity and operating need. Add or<br/> romove modulas as the progremme grows.</p>"
+      "default": "<p>A monular scope tailored to each service, growth priarity and operating need. Add or<br/> romove modulas as the progremme grows.</p>",
+      "visible_if": "{{ section.settings.layout != 'carousel' or section.settings.scroll_gallery == false }}"
     },
     {
       "type": "header",
@@ -459,13 +683,13 @@
       "type": "richtext",
       "id": "tab_1_description",
       "label": "t:service_scope.description",
-      "visible_if": "{{ section.settings.layout == 'carousel' }}"
+      "visible_if": "{{ section.settings.layout == 'carousel' and section.settings.scroll_gallery == false }}"
     },
     {
       "type": "richtext",
       "id": "tab_1_note",
       "label": "t:website_packages.note",
-      "visible_if": "{{ section.settings.layout == 'carousel' }}"
+      "visible_if": "{{ section.settings.layout == 'carousel' and section.settings.scroll_gallery == false }}"
     },
     {
       "type": "header",
@@ -489,13 +713,13 @@
       "type": "richtext",
       "id": "tab_2_description",
       "label": "t:service_scope.description",
-      "visible_if": "{{ section.settings.layout == 'carousel' }}"
+      "visible_if": "{{ section.settings.layout == 'carousel' and section.settings.scroll_gallery == false }}"
     },
     {
       "type": "richtext",
       "id": "tab_2_note",
       "label": "t:website_packages.note",
-      "visible_if": "{{ section.settings.layout == 'carousel' }}"
+      "visible_if": "{{ section.settings.layout == 'carousel' and section.settings.scroll_gallery == false }}"
     },
     {
       "type": "font_picker",
@@ -515,6 +739,13 @@
       "label": "t:service_scope.card_heading_color",
       "default": "#241C52",
       "visible_if": "{{ section.settings.layout == 'included' }}"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "t:accent_color",
+      "default": "#5B34C6",
+      "visible_if": "{{ section.settings.layout == 'carousel' }}"
     },
     {
       "type": "color_background",
@@ -654,6 +885,34 @@
           "id": "tag",
           "label": "t:service_scope.eyebrow",
           "visible_if": "{{ section.settings.layout == 'carousel' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:settings.image",
+          "visible_if": "{{ section.settings.layout == 'carousel' and section.settings.scroll_gallery }}"
+        },
+        {
+          "type": "select",
+          "id": "illustration",
+          "label": "t:service_scope.built_in_art",
+          "default": "none",
+          "visible_if": "{{ section.settings.layout == 'carousel' and section.settings.scroll_gallery and block.settings.image == blank }}",
+          "options": [
+            { "value": "none", "label": "t:options.none" },
+            { "value": "store", "label": "t:service_scope.art.store" },
+            { "value": "theme", "label": "t:service_scope.art.theme" },
+            { "value": "markets", "label": "t:service_scope.art.markets" },
+            { "value": "migration", "label": "t:service_scope.art.migration" },
+            { "value": "checkout", "label": "t:service_scope.art.checkout" },
+            { "value": "functions", "label": "t:service_scope.art.functions" },
+            { "value": "leads", "label": "t:service_scope.art.leads" },
+            { "value": "blocks", "label": "t:service_scope.art.blocks" },
+            { "value": "publish", "label": "t:service_scope.art.publish" },
+            { "value": "commerce", "label": "t:service_scope.art.commerce" },
+            { "value": "redesign", "label": "t:service_scope.art.redesign" },
+            { "value": "crm", "label": "t:service_scope.art.crm" }
+          ]
         },
         {
           "type": "image_picker",

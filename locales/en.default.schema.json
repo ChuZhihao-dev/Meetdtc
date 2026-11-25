@@ -333,6 +333,22 @@
     "form_anchor_info": "Enter a unique ID such as growth-diagnosis (without #). Spaces and uppercase letters are normalized to lowercase hyphenated text. Link to #growth-diagnosis on this page, or /pages/contact#growth-diagnosis from another page that contains this footer. Leave empty to omit the custom anchor."
   },
   "service_scope": {
+    "scroll_gallery": "Illustrated scroll gallery",
+    "built_in_art": "Built-in illustration",
+    "art": {
+      "store": "New store",
+      "theme": "Storefront design",
+      "markets": "International markets",
+      "migration": "Data migration",
+      "checkout": "Checkout",
+      "functions": "Commerce rules",
+      "leads": "Lead generation",
+      "blocks": "Page blocks",
+      "publish": "Publishing",
+      "commerce": "Product catalogue",
+      "redesign": "Website redesign",
+      "crm": "Form integration"
+    },
     "tab_1": "Tab 1",
     "tab_2": "Tab 2",
     "card_tab": "Card tab",
