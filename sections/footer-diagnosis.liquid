@@ -124,6 +124,14 @@
 {% stylesheet %}
   .footer-diagnosis--drawer-only { padding-block: 0; }
 
+  #MainContent:has(.shopify-challenge__container) ~ #site-footer .footer-diagnosis {
+    padding-block: 0;
+  }
+
+  #MainContent:has(.shopify-challenge__container) ~ #site-footer :is(.footer-diagnosis__background, .footer-diagnosis__top) {
+    display: none;
+  }
+
   .footer-diagnosis {
     --page-content-width: var(--narrow-page-width);
     --page-width: calc(var(--page-content-width) + var(--page-margin) * 2);

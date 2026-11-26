@@ -270,6 +270,44 @@ p:empty {
   flex-grow: 1;
 }
 
+/* Shopify renders the verification form directly inside the theme layout. */
+#MainContent .shopify-challenge__container {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 36rem;
+  margin: auto;
+  padding-block: clamp(64px, 7vw, 96px) clamp(40px, 7vw, 96px);
+  padding-inline: 8px;
+  text-align: center;
+}
+
+#MainContent .shopify-challenge__button {
+  appearance: none;
+  display: block;
+  min-block-size: 44px;
+  margin-block: 24px 0;
+  margin-inline: auto;
+  padding-block: var(--button-padding-block);
+  padding-inline: var(--button-padding-inline);
+  border: var(--style-border-width-primary) solid var(--color-primary-button-border);
+  border-radius: var(--style-border-radius-buttons-primary);
+  background-color: var(--color-primary-button-background);
+  color: var(--color-primary-button-text);
+  font: inherit;
+  font-family: var(--button-font-family-primary);
+  cursor: pointer;
+}
+
+#MainContent .shopify-challenge__button:hover:not(:disabled) {
+  border-color: var(--color-primary-button-hover-border);
+  background-color: var(--color-primary-button-hover-background);
+  color: var(--color-primary-button-hover-text);
+}
+
+#MainContent .shopify-challenge__button:focus-visible {
+  outline-color: var(--color-primary-button-focus-outline, currentcolor);
+}
+
 /* Set up page widths & margins. Gutters grow to the device safe-area insets (viewport-fit=cover)
    so section backgrounds bleed edge-to-edge while content stays clear of the notch; taking the
    larger of both insets keeps the centered page grid symmetric. */
