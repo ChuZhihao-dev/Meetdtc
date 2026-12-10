@@ -128,7 +128,7 @@
         "basic": {
           "type": "_website-package",
           "settings": {
-            "mode": "product",
+            "mode": "quote",
             "product": "ai-seo-essential",
             "enable_purchase": true,
             "approach": "01 /  AI SEO (GEO)  Essential",
@@ -140,16 +140,16 @@
             "highlight": false,
             "button_note": "6-month minimum engagement",
             "purchase_label": "Purchase Now →",
-            "quote_price": "Request a Quote",
-            "quote_label": "Discuss Your Project →",
-            "quote_link": ""
+            "quote_price": "$1980.00",
+            "quote_label": "Contact Us →",
+            "quote_link": "shopify://pages/contact"
           },
           "blocks": {}
         },
         "advanced": {
           "type": "_website-package",
           "settings": {
-            "mode": "product",
+            "mode": "quote",
             "product": "ai-seo-growth",
             "enable_purchase": true,
             "approach": "02 /   AI SEO (GEO)  Growth",
@@ -161,9 +161,9 @@
             "highlight": true,
             "button_note": "6-month minimum engagement",
             "purchase_label": "Purchase Now →",
-            "quote_price": "Request a Quote",
-            "quote_label": "Discuss Your Project →",
-            "quote_link": ""
+            "quote_price": "$3980.00",
+            "quote_label": "Contact Us →",
+            "quote_link": "shopify://pages/contact"
           },
           "blocks": {}
         }
@@ -201,6 +201,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "icon": "shopify://shop_images/eye.svg",
             "heading": "AI Visibility Baseline",
             "description": "<p>Review current brand mentions, recommendations, cited sources and competitor presence across your selected channels.<br/><br/></p>",
@@ -214,6 +215,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "icon": "shopify://shop_images/message-circle-question-mark.svg",
             "heading": "Customer Question Research",
             "description": "<p>Identify the questions customers ask when discovering, comparing and choosing products or providers.</p>",
@@ -227,6 +229,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "icon": "shopify://shop_images/badge-check.svg",
             "heading": "Brand & Product Accuracy",
             "description": "<p>Review key brand and product facts, identify information gaps and guide consistent content development.</p>",
@@ -240,6 +243,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "icon": "shopify://shop_images/file-search.svg",
             "heading": "Website & Content Review",
             "description": "<p>Assess page structure, content clarity, relevant structured data and applicable crawler-access settings.</p>",
@@ -253,6 +257,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "icon": "shopify://shop_images/workflow.svg",
             "heading": "Content & Source Planning",
             "description": "<p>Turn research into priorities for articles, page improvements, FAQs and relevant external publishing.</p>",
@@ -266,6 +271,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "icon": "shopify://shop_images/chart-no-axes-combined.svg",
             "heading": "Measurement & Refinement",
             "description": "<p>Review observed changes, document completed work and set priorities for the next reporting period.</p>",
@@ -286,6 +292,7 @@
       "name": "t:service_scope.included_name",
       "settings": {
         "layout": "included",
+        "scroll_gallery": false,
         "eyebrow": "",
         "heading": "Included in Every  AI SEO  Program",
         "description": "<p>The shared foundations behind your AI SEO program. Monthly delivery quantities follow your selected plan.<br/><br/></p>",
@@ -300,6 +307,7 @@
         "font": "montserrat_n4",
         "text_color": "#5e5a8a",
         "card_heading_color": "#241c52",
+        "accent_color": "#5b34c6",
         "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 95%)",
         "background": "",
         "card_background": "#ffffff",

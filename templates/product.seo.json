@@ -377,6 +377,8 @@
         "description": "ME help businesses reach customers searching for their products and services. Through technical improvements, targeted content, and ongoing optimization, we strengthen search visibility and create clearer paths from discovery to enquiry or purchase.",
         "show_demo": false,
         "partner_logo": "shopify://shop_images/shopify_platinum_partner.svg",
+        "partner_logo_width_desktop": 220,
+        "partner_logo_width_mobile": 156,
         "partner_text": "Shopify Platinum Partner · Shopify’s highest partner tier",
         "background_from": "#f7e9f5",
         "background_to": "#c7e2f4",
@@ -845,6 +847,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "SEO Audit & Roadmap",
             "description": "<p>We assess your website and competitive landscape. You receive an audit, a prioritized issue list, and a phased optimization roadmap.<br/><br/></p>",
             "deliverable": "",
@@ -857,6 +860,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Keyword & Search Intent Research",
             "description": "<p>We research product, category, comparison, and problem-based searches. You receive a keyword set mapped to existing pages and new content opportunities.<br/><br/></p>",
             "deliverable": "",
@@ -869,6 +873,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Technical SEO",
             "description": "<p>We review crawling, indexing, duplicate pages, redirects, sitemaps, and performance issues. You receive implementation recommendations and checks for agreed fixes.<br/><br/></p>",
             "deliverable": "",
@@ -881,6 +886,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Site Structure & Internal Linking",
             "description": "<p>We review navigation, page hierarchy, and internal links. You receive recommendations that connect related content and make important pages easier to discover.<br/><br/></p>",
             "deliverable": "",
@@ -893,6 +899,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Core Page Optimization",
             "description": "<p>We improve agreed product, category, service, and landing pages. You receive page-level recommendations or revised copy within the selected scope.<br/><br/></p>",
             "deliverable": "",
@@ -905,6 +912,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Content Strategy & Production",
             "description": "<p>We plan content around customer questions and commercial priorities. You receive a content calendar, briefs, and agreed new or updated articles.<br/><br/></p>",
             "deliverable": "",
@@ -924,6 +932,7 @@
       "name": "t:service_scope.name",
       "settings": {
         "layout": "standard",
+        "scroll_gallery": false,
         "eyebrow": "SERVICE SCOPE",
         "heading": "What Is Included",
         "description": "<p>Our SEO service brings research, website improvements, content, and measurement into one coordinated program.<br/><br/></p>",
@@ -938,6 +947,7 @@
         "font": "montserrat_n4",
         "text_color": "#000000",
         "card_heading_color": "#241c52",
+        "accent_color": "#5b34c6",
         "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 95%)",
         "background": "rgba(230, 236, 255, 0.6\n)",
         "card_background": "#ffffff",

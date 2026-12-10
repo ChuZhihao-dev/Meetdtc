@@ -367,7 +367,7 @@
           "type": "_product-hero-button",
           "settings": {
             "label": "See Pricing →",
-            "link": "shopify://pages/website-build-packages",
+            "link": "shopify://pages/ai-seo-packages",
             "open_in_new_tab": false,
             "style_class": "button-custom",
             "custom_button_background": "#ffffff",
@@ -399,6 +399,8 @@
         "description": "We help businesses improve how their brands appear in AI-generated answers through professional generative engine optimization services. Through customer question research, clear brand information, useful content, and relevant third-party coverage, we build a measurable GEO optimization program around brand mentions, recommendations, and citations.",
         "show_demo": false,
         "partner_logo": "shopify://shop_images/shopify_platinum_partner.svg",
+        "partner_logo_width_desktop": 220,
+        "partner_logo_width_mobile": 156,
         "partner_text": "Shopify Platinum Partner · Shopify’s highest partner tier",
         "background_from": "#f7e9f5",
         "background_to": "#c7e2f4",
@@ -867,6 +869,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "AI Visibility Baseline",
             "description": "<p>We test an agreed question set across selected AI platforms. You receive a baseline of brand mentions, recommendations, citations, and competitor presence.</p>",
             "deliverable": "",
@@ -879,6 +882,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Customer Question & Prompt Research",
             "description": "<p>We research questions across discovery, comparison, evaluation, purchase, and use. You receive a prioritized prompt library organized by topic, intent, and market.</p>",
             "deliverable": "",
@@ -891,6 +895,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Competitor & Citation Analysis",
             "description": "<p>We examine which brands and sources appear in relevant answers. You receive a competitor comparison and a map of citation and content opportunities.</p>",
             "deliverable": "",
@@ -903,6 +908,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Brand & Product Fact Review",
             "description": "<p>We review brand descriptions, product specifications, credentials, and supporting evidence. You receive a verified fact sheet and recommendations for resolving inconsistencies.</p>",
             "deliverable": "",
@@ -915,6 +921,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Website Accessibility & Content Structure",
             "description": "<p>We assess whether important information is accessible and clearly presented. You receive recommendations for page structure, factual detail, and relevant structured data to support effective GEO optimization.</p>",
             "deliverable": "",
@@ -927,6 +934,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Answer-Focused Content Development",
             "description": "<p>We plan comparisons, buying guides, use cases, and question-led content. You receive briefs and agreed new or revised content supported by available evidence.</p>",
             "deliverable": "",
@@ -946,6 +954,7 @@
       "name": "t:service_scope.name",
       "settings": {
         "layout": "standard",
+        "scroll_gallery": false,
         "eyebrow": "SERVICE SCOPE",
         "heading": "What Is Included",
         "description": "<p>Our GEO service connects question research, brand information, content, external sources, and ongoing answer monitoring. We also evaluate suitable GEO tools and monitoring methods to support consistent performance tracking.</p>",
@@ -960,6 +969,7 @@
         "font": "montserrat_n4",
         "text_color": "#000000",
         "card_heading_color": "#241c52",
+        "accent_color": "#5b34c6",
         "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 95%)",
         "background": "rgba(230, 236, 255, 0.6\n)",
         "card_background": "#ffffff",

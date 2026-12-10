@@ -377,6 +377,8 @@
         "description": "We help DTC brands build a full-fidelity loyalty engine — from platform selection and system setup to strategy design and operations coaching — that lifts member participation, repeat purchase rate and member GMV share,building brand loyalty and creating a second growth engine beyond paid traffic.",
         "show_demo": false,
         "partner_logo": "shopify://shop_images/shopify_platinum_partner.svg",
+        "partner_logo_width_desktop": 220,
+        "partner_logo_width_mobile": 156,
         "partner_text": "Shopify Platinum Partner · Shopify’s highest partner tier",
         "background_from": "#f7e9f5",
         "background_to": "#c7e2f4",
@@ -834,6 +836,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Loyalty Data Diagnosis",
             "description": "<p>We audit customer data and purchase behavior; you get a free diagnosis of membership opportunities.<br/></p>",
             "deliverable": "",
@@ -846,6 +849,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Platform Selection",
             "description": "<p>We evaluate loyalty tools objectively against your needs; you get a neutral recommendation and implementation plan.</p>",
             "deliverable": "",
@@ -858,6 +862,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Loyalty Strategy Design",
             "description": "<p>We design tiers, benefits, points and redemption rules; you get a complete strategy document.<br/><br/></p>",
             "deliverable": "",
@@ -870,6 +875,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "System Setup & Configuration",
             "description": "<p>We configure the loyalty app, levels, tasks and redemption; you get a live membership system.</p>",
             "deliverable": "",
@@ -882,6 +888,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Member Page Design",
             "description": "<p>We design and launch member-facing UI; you get membership pages that match your brand.<br/></p>",
             "deliverable": "",
@@ -894,6 +901,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Points & Rewards Engine",
             "description": "<p>We build earning rules and a multi-reward wallet; you get a flexible engine that powers loyalty and rewards programs and rewards every key action.</p>",
             "deliverable": "",
@@ -906,6 +914,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Lifecycle Communication & EDM",
             "description": "<p>We configure Klaviyo flows and EDM content; you get automated lifecycle email journeys.</p>",
             "deliverable": "",
@@ -918,6 +927,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Operations Coaching",
             "description": "<p>We run customer loyalty campaigns covering acquisition, activation, retention and referral campaigns with you; you get 1–12 months of hands-on coaching.</p>",
             "deliverable": "",
@@ -930,6 +940,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Data Monitoring & Tuning",
             "description": "<p>&nbsp;We track member participation, GMV share and repeat rate; you get monthly analysis and strategy tuning.</p>",
             "deliverable": "",
@@ -952,6 +963,7 @@
       "name": "t:service_scope.name",
       "settings": {
         "layout": "standard",
+        "scroll_gallery": false,
         "eyebrow": "SERVICE SCOPE",
         "heading": "What Is Included",
         "description": "<p>Everything a working loyalty program needs, in one place.<br/></p>",
@@ -966,6 +978,7 @@
         "font": "montserrat_n4",
         "text_color": "#000000",
         "card_heading_color": "#241c52",
+        "accent_color": "#5b34c6",
         "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 95%)",
         "background": "rgba(230, 236, 255, 0.6\n)",
         "card_background": "#ffffff",

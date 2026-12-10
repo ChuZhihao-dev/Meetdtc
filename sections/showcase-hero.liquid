@@ -59,14 +59,27 @@
       {% if s.partner_logo != blank or s.partner_text != blank %}
         <div class="showcase-hero__partner">
           {% if s.partner_logo != blank %}
+            {% liquid
+              # Fit the image into a 4:1 area so the width controls also scale taller logos.
+              assign partner_logo_fit = s.partner_logo.aspect_ratio | default: 4.0 | divided_by: 4.0 | at_most: 1.0
+              assign partner_logo_width_desktop = s.partner_logo_width_desktop | default: 180 | times: partner_logo_fit | round | at_least: 1
+              assign partner_logo_width_mobile = s.partner_logo_width_mobile | default: 156 | times: partner_logo_fit | round | at_least: 1
+              assign partner_logo_source_width = partner_logo_width_desktop | at_least: partner_logo_width_mobile | times: 3 | at_most: s.partner_logo.width
+            %}
+            {%- capture partner_logo_sizes -%}
+              (max-width: 749px) {{ partner_logo_width_mobile }}px, {{ partner_logo_width_desktop }}px
+            {%- endcapture -%}
+            {%- capture partner_logo_style -%}
+              --showcase-partner-width-desktop: {{ partner_logo_width_desktop }}px; --showcase-partner-width-mobile: {{ partner_logo_width_mobile }}px;
+            {%- endcapture -%}
             {{
               s.partner_logo
-              | image_url: width: 318
+              | image_url: width: partner_logo_source_width
               | image_tag:
-                widths: '106, 212, 318',
-                sizes: '106px',
+                sizes: partner_logo_sizes,
                 loading: image_loading,
                 class: 'showcase-hero__partner-logo',
+                style: partner_logo_style,
                 alt: s.partner_logo.alt
             }}
           {% endif %}
@@ -239,15 +252,14 @@
   }
   .showcase-hero__partner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 16px;
-    margin-block-start: 28px;
+    margin-block-start: 24px;
   }
   .showcase-hero__partner-logo {
-    inline-size: 106px;
+    inline-size: min(100%, var(--showcase-partner-width-desktop));
     block-size: auto;
-    max-block-size: 64px;
-    object-fit: contain;
     flex-shrink: 0;
   }
   .showcase-hero__partner p {
@@ -418,7 +430,10 @@
       font-size: 14px;
     }
     .showcase-hero__partner {
-      margin-block-start: 22px;
+      margin-block-start: 18px;
+    }
+    .showcase-hero__partner-logo {
+      inline-size: min(100%, var(--showcase-partner-width-mobile));
     }
     .showcase-hero__partner p {
       font-size: 13px;
@@ -530,6 +545,28 @@
       "type": "image_picker",
       "id": "partner_logo",
       "label": "t:showcase_hero.partner_logo"
+    },
+    {
+      "type": "range",
+      "id": "partner_logo_width_desktop",
+      "label": "t:settings.width_desktop",
+      "min": 72,
+      "max": 320,
+      "step": 4,
+      "unit": "px",
+      "default": 180,
+      "visible_if": "{{ section.settings.partner_logo != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "partner_logo_width_mobile",
+      "label": "t:settings.width_mobile",
+      "min": 64,
+      "max": 280,
+      "step": 4,
+      "unit": "px",
+      "default": 156,
+      "visible_if": "{{ section.settings.partner_logo != blank }}"
     },
     {
       "type": "text",

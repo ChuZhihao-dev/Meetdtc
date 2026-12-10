@@ -376,8 +376,10 @@
         "heading_tag": "h1",
         "description": "ME bring strategy, design, development and systems integration together to build Shopify, WordPress and custom websites that make buying easier, generate qualified enquiries and support your next stage of growth.",
         "show_demo": false,
-        "partner_logo": "shopify://shop_images/shopify_platinum_partner.svg",
-        "partner_text": "Shopify Platinum Partner · Shopify’s highest partner tier",
+        "partner_logo": "shopify://shop_images/exec-45608d6b-6ae7-41b8-a046-a8115a1f291a.png",
+        "partner_logo_width_desktop": 320,
+        "partner_logo_width_mobile": 156,
+        "partner_text": "",
         "background_from": "#f7e9f5",
         "background_to": "#c7e2f4",
         "accent_color": "#5932d4",
@@ -845,6 +847,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Cloud API Setup & Compliance",
             "description": "<p>We provision your WhatsApp Business Platform account, verify your phone number, and handle template approvals end-to-end. You get a compliant, ready-to-send number on Meta's Cloud API with the templates you need pre-approved.</p>",
             "deliverable": "",
@@ -857,6 +860,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Chat Flow & Automation",
             "description": "<p>We design automated greetings, FAQs, order updates, and escalation paths using interactive message templates. You get a working chatbot that responds 24/7.</p>",
             "deliverable": "",
@@ -869,6 +873,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "CRM & Store Integration",
             "description": "<p>We connect WhatsApp with your CRM, ERP, or ecommerce platform via webhooks and the Business Management API. You get live sync of conversations, orders, and customer data.</p>",
             "deliverable": "",
@@ -881,6 +886,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "WhatsApp Marketing Messages API",
             "description": "<p>We plan, create, and submit approved templates, then run targeted broadcast campaigns through Meta's Marketing Messages API. You get higher engagement with built-in auto-optimization and detailed performance reports.</p>",
             "deliverable": "",
@@ -893,6 +899,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Customer Service Enablement",
             "description": "<p>We build reply standards and train your team on the platform. You get playbooks, SOPs, and a consistent support process.</p>",
             "deliverable": "",
@@ -905,6 +912,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Analytics & Conversation Reporting",
             "description": "<p>We set up conversation tracking and conversion reporting via webhook events. You get regular insights tied to your revenue goals.</p>",
             "deliverable": "",
@@ -917,6 +925,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "AI-Powered Replies & Voice Calling",
             "description": "<p>We configure AI-assisted answers for high-volume questions and enable WhatsApp API voice calls directly in chat. You get faster resolution and richer customer interactions.</p>",
             "deliverable": "",
@@ -929,6 +938,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Team Coaching & Health Checks",
             "description": "<p>We review performance with you regularly and run monthly health checks against agreed goals. You get clear priorities, a defined improvement roadmap, and an accountable long-term partner.</p>",
             "deliverable": "",
@@ -950,6 +960,7 @@
       "name": "t:service_scope.name",
       "settings": {
         "layout": "standard",
+        "scroll_gallery": false,
         "eyebrow": "SERVICE SCOPE",
         "heading": "What Is Included",
         "description": "<p>From Cloud API setup to automation to analytics, guided every step.</p>",
@@ -964,6 +975,7 @@
         "font": "montserrat_n4",
         "text_color": "#000000",
         "card_heading_color": "#241c52",
+        "accent_color": "#5b34c6",
         "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 95%)",
         "background": "rgba(230, 236, 255, 0.6\n)",
         "card_background": "#ffffff",

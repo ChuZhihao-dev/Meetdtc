@@ -6,7 +6,6 @@ class FooterDiagnosis extends Component {
   #form;
   #website;
   #submitting = false;
-  #submitTimeout;
 
   connectedCallback() {
     super.connectedCallback();
@@ -30,14 +29,9 @@ class FooterDiagnosis extends Component {
     this.#controller = new AbortController();
     const { signal } = this.#controller;
     this.#website = this.#form.querySelector('[data-footer-diagnosis-website]');
-    this.#form.addEventListener('submit', this.#submit, { signal, capture: this.hasAttribute('data-inline-submit') });
-    this.#form.addEventListener('footer:verified-submit', (event) => {
-      if (!this.#submitting) return;
-      event.preventDefault();
-      void this.#sendContact();
-    }, { signal });
+    this.#form.addEventListener('submit', this.#submit, { signal });
     this.#website?.addEventListener('blur', this.#normalize, { signal });
-    window.addEventListener('pageshow', (event) => { if (event.persisted) this.#reset(); }, { signal });
+    window.addEventListener('pageshow', this.#reset, { signal });
     this.#reset();
     this.#setPackageContext();
     this.#restoreFeedback();
@@ -68,36 +62,11 @@ class FooterDiagnosis extends Component {
   #submit = (event) => {
     if (this.#submitting) {
       event.preventDefault();
-      if (this.hasAttribute('data-inline-submit')) event.stopImmediatePropagation();
       return;
     }
     this.#normalize();
     if (!this.#form.checkValidity()) {
       event.preventDefault();
-      return;
-    }
-    if (this.hasAttribute('data-inline-submit')) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      this.#submitting = true;
-      const button = this.#form.querySelector('[type="submit"]');
-      button?.setAttribute('aria-busy', 'true');
-      button?.setAttribute('aria-disabled', 'true');
-      const feedback = this.querySelector('[data-footer-submit-feedback]');
-      if (feedback) {
-        feedback.hidePopover?.();
-        feedback.hidden = true;
-      }
-      this.#submitTimeout = window.setTimeout(() => this.#showResult(false), 120000);
-      const form = this.#form;
-      const signal = this.#controller.signal;
-      if (window.Shopify?.captcha?.protect) {
-        window.Shopify.captcha.protect(form, () => {
-          if (!signal.aborted && this.#submitting) form.submit();
-        });
-      } else {
-        form.submit();
-      }
       return;
     }
     const signal = this.#controller.signal;
@@ -116,49 +85,6 @@ class FooterDiagnosis extends Component {
       if (status instanceof HTMLElement) status.textContent = status.dataset.loadingLabel ?? '';
     });
   };
-
-  async #sendContact() {
-    window.clearTimeout(this.#submitTimeout);
-    const signal = this.#controller.signal;
-    this.#submitTimeout = window.setTimeout(() => this.#controller.abort(), 30000);
-    try {
-      const action = new URL(this.#form.action);
-      action.hash = '';
-      const response = await fetch(action, {
-        method: 'POST',
-        body: new URLSearchParams(new FormData(this.#form)),
-        credentials: 'same-origin',
-        signal,
-      });
-      const html = new DOMParser().parseFromString(await response.text(), 'text/html');
-      if (signal.aborted) return;
-      const result = html.getElementById(this.#form.id)?.querySelector('[data-contact-feedback]');
-      const challenge = /\/challenge\/?$/.test(new URL(response.url || action).pathname)
-        || html.querySelector('.shopify-challenge__container');
-      const success = response.ok && !challenge && (
-        result?.dataset.feedbackKind === 'success'
-        || (!result && response.redirected && new URL(response.url).searchParams.get('contact_posted') === 'true')
-      );
-      this.#showResult(success, challenge ? undefined : result?.textContent?.trim());
-    } catch {
-      if (this.isConnected) this.#showResult(false);
-    } finally {
-      window.clearTimeout(this.#submitTimeout);
-      if (signal.aborted && this.isConnected) {
-        this.#cleanup();
-        this.#initialize();
-      }
-    }
-  }
-
-  #showResult(success, message) {
-    this.#reset();
-    const feedback = this.querySelector('[data-footer-submit-feedback]');
-    if (!feedback) return;
-    feedback.textContent = message || (success ? feedback.dataset.success : feedback.dataset.error);
-    feedback.hidden = false;
-    feedback.showPopover?.();
-  }
 
   #restoreFeedback() {
     const feedback = this.#form.querySelector('[data-contact-feedback]');
@@ -182,7 +108,6 @@ class FooterDiagnosis extends Component {
   }
 
   #reset = () => {
-    window.clearTimeout(this.#submitTimeout);
     this.#submitting = false;
     const button = this.#form?.querySelector('[type="submit"]');
     button?.removeAttribute('aria-disabled');

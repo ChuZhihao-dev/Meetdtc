@@ -140,9 +140,9 @@
             "features": "Official Shopify theme implementation\n8 core e-commerce pages\n30 product uploads · 1 blog article upload\nHomepage SEO setup\nUp to 3 machine-translated languages\nApprox. 2-week delivery*\n2 months of post-launch support",
             "highlight": false,
             "button_note": "",
-            "purchase_label": "Let`s Talk",
-            "quote_price": "Request a Quote",
-            "quote_label": "Let‘s Talk →",
+            "purchase_label": "Purchase Now →",
+            "quote_price": "$1999.00",
+            "quote_label": "Contact Us →",
             "quote_link": "shopify://pages/contact"
           },
           "blocks": {}
@@ -162,8 +162,8 @@
             "highlight": true,
             "button_note": "",
             "purchase_label": "Purchase Now →",
-            "quote_price": "Request a Quote",
-            "quote_label": "Let‘s Talk →",
+            "quote_price": "$2999.00",
+            "quote_label": "Contact Us →",
             "quote_link": "shopify://pages/contact"
           },
           "blocks": {}
@@ -185,7 +185,7 @@
             "purchase_label": "Purchase Now →",
             "quote_price": "Request a Quote",
             "quote_label": "Discuss Your Project →",
-            "quote_link": "#growth-diagnosis"
+            "quote_link": "shopify://pages/contact"
           },
           "blocks": {}
         }
@@ -224,6 +224,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "icon": "shopify://shop_images/Frame.svg",
             "heading": "Responsive Pages & Blog",
             "description": "<p>Desktop and mobile layouts, plus blog page setup.</p>",
@@ -237,6 +238,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "icon": "shopify://shop_images/Frame_4bb3c3d8-6451-4bf2-9b95-7f5ad251b7fb.svg",
             "heading": "Store Setup & Core Functions",
             "description": "<p>Brand, payment, checkout, shipping and market settings, with accounts, search, product management and order tracking.</p>",
@@ -250,6 +252,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "icon": "shopify://shop_images/Frame_aba9fa92-a0d8-4861-b967-51cdfc12e810.svg",
             "heading": "Analytics & Search Foundations",
             "description": "<p>GA4, Search Console, Meta Pixel and heatmaps, plus XML sitemap and robots.txt configuration.</p>",
@@ -263,6 +266,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "icon": "shopify://shop_images/Frame_0bbef38c-9689-4666-8a74-821b72b43d57.svg",
             "heading": "Marketing & Engagement",
             "description": "<p>Subscriber discounts, announcement promotions, live chat, social links and review modules.</p>",
@@ -276,6 +280,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "icon": "shopify://shop_images/Frame__2.svg",
             "heading": "Handover & Learning Resources",
             "description": "<p>Shopify operating guides, connection tutorials and page samples, plus store operations courses, advertising courses and industry reports.</p>",
@@ -289,6 +294,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "icon": "shopify://shop_images/Frame__3.svg",
             "heading": "Advertising Preparation & Assistance",
             "description": "<p>Pre-advertising website checks, advertising account-opening guidance and priority review assistance.</p>",
@@ -309,6 +315,7 @@
       "name": "t:service_scope.included_name",
       "settings": {
         "layout": "included",
+        "scroll_gallery": false,
         "eyebrow": "",
         "heading": "Included in Every Project",
         "description": "<p>The shared foundations of your website build.</p>",
@@ -323,6 +330,7 @@
         "font": "montserrat_n4",
         "text_color": "#5e5a8a",
         "card_heading_color": "#241c52",
+        "accent_color": "#5b34c6",
         "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
         "background": "linear-gradient(110deg, rgb(216, 224, 248) 0%, rgb(247, 241, 260) 100%)",
         "card_background": "#ffffff",

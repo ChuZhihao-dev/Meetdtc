@@ -10,11 +10,22 @@
     {{ form.errors | default_errors }}
   </div>
 {% elsif form.posted_successfully? %}
-  <div class="{% if variant == 'footer' %}footer-diagnosis__success{% else %}contact-enquiry__feedback{% endif %}" data-contact-feedback data-feedback-kind="success" role="status" tabindex="-1" {% unless form.id == form_id %}hidden{% endunless %}>
+  <div class="contact-form-feedback__success {% if variant == 'footer' %}footer-diagnosis__success{% else %}contact-enquiry__feedback{% endif %}" data-contact-feedback data-feedback-kind="success" role="status" tabindex="-1" {% unless form.id == form_id %}hidden{% endunless %}>
     {{ 'blocks.contact_form.post_success' | t }}
   </div>
 {% endif %}
 {% stylesheet %}
+  .contact-form-focus .contact-form-feedback__success {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    color: #0b6b3a;
+    background-color: #e7f7ee;
+    font-size: 0.875rem;
+    border-radius: 10px;
+  }
+
   .contact-form-focus [data-contact-feedback][hidden] { display: none; }
   /* Native contact responses retain the submitted form's anchor without JavaScript. */
   .contact-form-focus:target [data-contact-feedback][hidden] { display: block; }

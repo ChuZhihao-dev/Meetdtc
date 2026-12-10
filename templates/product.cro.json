@@ -377,6 +377,8 @@
         "description": "ME combine data analysis with user behavior insight to find conversion barriers, then validate every improvement with A/B testing — continuously lifting add-to-cart, checkout and conversion rates across your store.",
         "show_demo": false,
         "partner_logo": "shopify://shop_images/shopify_platinum_partner.svg",
+        "partner_logo_width_desktop": 220,
+        "partner_logo_width_mobile": 156,
         "partner_text": "Shopify Platinum Partner · Shopify’s highest partner tier",
         "background_from": "#f7e9f5",
         "background_to": "#c7e2f4",
@@ -834,6 +836,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Conversion Data Diagnosis",
             "description": "<p>We analyze GA4, heatmaps and user paths; you get a prioritized list of conversion barriers.</p>",
             "deliverable": "",
@@ -846,6 +849,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "User Research",
             "description": "<p>We study real visitor behavior and feedback; you get clear insight into why users drop off.</p>",
             "deliverable": "",
@@ -858,6 +862,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Optimization Hypotheses",
             "description": "<p>We turn insights into testable assumptions; you get a structured optimization roadmap.</p>",
             "deliverable": "",
@@ -870,6 +875,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Page Optimization Design",
             "description": "<p>We design optimized page variants; you get redesigns that reduce decision friction.</p>",
             "deliverable": "",
@@ -882,6 +888,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "A/B Test Setup & Execution",
             "description": "<p>We configure traffic split and multivariate experiments; you get statistically reliable results.</p>",
             "deliverable": "",
@@ -894,6 +901,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Tracking & Fine-grained Data",
             "description": "<p>We set up precise conversion and key-behavior tracking; you get clear data on every variant.</p>",
             "deliverable": "",
@@ -906,6 +914,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Iteration & Winning Release",
             "description": "<p>We iterate variants until a winner emerges; you get the best-performing version live.</p>",
             "deliverable": "",
@@ -918,6 +927,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Price Testing",
             "description": "<p>We test price and margin scenarios; you get validated pricing that lifts revenue per visitor.</p>",
             "deliverable": "",
@@ -930,6 +940,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Ongoing Optimization Retainer",
             "description": "<p>We run monthly cycles every 2–3 weeks; you get continuous conversion growth.</p>",
             "deliverable": "",
@@ -952,6 +963,7 @@
       "name": "t:service_scope.name",
       "settings": {
         "layout": "standard",
+        "scroll_gallery": false,
         "eyebrow": "SERVICE SCOPE",
         "heading": "What Is Included",
         "description": "<p>From diagnosis to continuous growth, one complete optimization system.<br/><br/></p>",
@@ -966,6 +978,7 @@
         "font": "montserrat_n4",
         "text_color": "#000000",
         "card_heading_color": "#241c52",
+        "accent_color": "#5b34c6",
         "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
         "background": "rgba(230, 236, 255, 0.6\n)",
         "card_background": "#ffffff",

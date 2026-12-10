@@ -423,7 +423,7 @@
         "text_color": "{{ settings.color_palette.foreground }}",
         "accent_color": "#5932d4",
         "desktop_button_colors": "showcase",
-        "heading_gradient": "linear-gradient(100deg, #5b34c6 0%, #8b45f0 50%, #2d6bff 100%)",
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 50%, rgba(45, 107, 255, 1) 100%)",
         "description_color": "#6b6a6a",
         "service_labels_color": "#3e4c81",
         "horizontal_alignment": "center",
@@ -876,6 +876,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Discovery & Cloud Architecture Blueprint",
             "description": "<p>We audit your existing cross-border workloads, traffic peaks, and model dependencies. You receive a battle-tested GCP architecture topology, quota requirement matrix, and a deterministic unit-cost forecast before line one of code is written.</p>",
             "deliverable": "",
@@ -888,6 +889,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Enterprise GenAI & Workflow Engineerin",
             "description": "<p>We design enterprise AI solutions with multi-model routing pipelines, prompt engineering benchmarks, and prompt-caching layers across Vertex AI (Gemini 3/4, Veo). You receive production-ready inference endpoints integrated directly into your business stack with 60%+ cost reduction.</p>",
             "deliverable": "",
@@ -900,6 +902,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Global Backbone Networking & Low-Latency Edge",
             "description": "<p>We configure Google Cloud Premium Tier private backbone network, Cloudflare Zero-Trust tunnels, and multi-region Cloud CDN edge caching. You receive sub-second cross-border response latency and enterprise DDoS resilience across US, Europe, and APAC.</p>",
             "deliverable": "",
@@ -912,6 +915,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Production Infrastructure as Code (IaC) & Deployment",
             "description": "<p>We codify and automate all serverless Cloud Run, GKE microservices, VPC peering, and Cloud SQL setups using Terraform. You receive 100% transparent, version-controlled repository code that your in-house engineers can replicate and audit at any time.</p>",
             "deliverable": "",
@@ -924,6 +928,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "FinOps Cost Governance & Live Billing Telemetry",
             "description": "<p>We connect granular BigQuery billing exports, SKU attribution tagging, and CUD commitment discount plans. You receive real-time cost telemetry dashboards and budget anomaly kill-switches that eliminate unexpected billing spikes from day one.</p>",
             "deliverable": "",
@@ -936,6 +941,7 @@
           "settings": {
             "tab": "tab_1",
             "tag": "",
+            "illustration": "none",
             "heading": "Enterprise Security, Compliance & Knowledge Handover",
             "description": "<p>We implement Google Cloud IAM least-privilege policies, secret management, and SOC2/GDPR compliance hardening. You receive root administrative ownership, full architecture documentation, and dedicated engineer-to-engineer onboarding sessions.<br/><br/></p>",
             "deliverable": "",
@@ -955,6 +961,7 @@
       "name": "t:service_scope.name",
       "settings": {
         "layout": "standard",
+        "scroll_gallery": false,
         "eyebrow": "SERVICE SCOPE",
         "heading": "What Is Included in Our Cloud Consulting Services",
         "description": "<p>Every engagement spans all six dimensions. What scales between a fast-launch PoC and an enterprise production platform is depth and throughput, never engineering rigor.</p>",
@@ -969,6 +976,7 @@
         "font": "montserrat_n4",
         "text_color": "#000000",
         "card_heading_color": "#241c52",
+        "accent_color": "#5b34c6",
         "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
         "background": "rgba(230, 236, 255, 0.6\n)",
         "card_background": "#ffffff",

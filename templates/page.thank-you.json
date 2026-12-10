@@ -11,45 +11,136 @@
   "sections": {
     "main": {
       "type": "thank-you",
+      "disabled": true,
+      "settings": {
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 100,
+        "padding-block-end": 100
+      }
+    },
+    "section_yi6Xib": {
+      "type": "section",
       "blocks": {
-        "heading": {
+        "text_d6xPE3": {
           "type": "text",
           "name": "t:names.title",
           "settings": {
-            "text": "<h1>Thank you.</h1>",
+            "text": "<p><strong>Thank you for contacting Meet Experience</strong></p>",
             "width": "100%",
             "max_width": "normal",
             "alignment": "center",
-            "type_preset": "h1",
-            "gradient_text": true
-          }
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "2.5rem",
+            "weight": "600",
+            "line_height": "1.2",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "gradient_text": true,
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         },
-        "confirmation": {
+        "text_aLtNV7": {
           "type": "text",
           "settings": {
-            "text": "<p><strong>Your enquiry is with us.</strong></p><p>Our team will review your business and goals, then reach out by email to discuss the next steps.</p>",
+            "text": "<p>Your enquiry has been submitted successfully.&nbsp;<br/>Our team will review your requirements and get in touch with you.</p>",
             "width": "100%",
             "max_width": "none",
             "alignment": "center",
-            "type_preset": "rte"
-          }
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "1.125rem",
+            "weight": "",
+            "line_height": "",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "gradient_text": false,
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         },
-        "next_steps": {
+        "text_xmLeiK": {
           "type": "text",
           "settings": {
-            "text": "<p>We'll reply to the email address you provided. If you don't see our response, please check your spam or junk folder.</p>",
+            "text": "<p>In the meantime, feel free to explore our services.</p>",
             "width": "100%",
             "max_width": "none",
             "alignment": "center",
-            "type_preset": "rte"
-          }
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "1.125rem",
+            "weight": "",
+            "line_height": "",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "gradient_text": false,
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         },
-        "return_home": {
+        "text_kJ6wkH": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Have more details to share?&nbsp;<br/>Email us at enquiry@meetdtc.com.</strong></p>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "center",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "1.25rem",
+            "weight": "",
+            "line_height": "",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "{{ settings.color_palette.color1 }}",
+            "gradient_text": false,
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "button_7V4cLV": {
           "type": "button",
           "settings": {
             "label": "Back to homepage",
             "link": "/",
+            "open_in_new_tab": false,
             "style_class": "button",
+            "custom_button_background": "{{ settings.color_palette.foreground }}",
+            "custom_button_text": "{{ settings.color_palette.background }}",
+            "custom_button_border": "{{ settings.color_palette.background }}",
+            "link_text_color": "",
             "button_gradient": true,
             "button_gradient_from": "#5d6eea",
             "button_gradient_to": "#772cc7",
@@ -58,27 +149,60 @@
             "button_gradient_end_position": 100,
             "button_custom_radius": true,
             "button_radius": 50,
+            "button_font": "",
             "button_font_size": "1rem",
             "button_font_weight": "600",
+            "button_letter_spacing": "",
+            "button_case": "",
+            "button_icon_size": 16,
             "width": "fit-content",
-            "width_mobile": "fit-content"
-          }
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
         }
       },
       "block_order": [
-        "heading",
-        "confirmation",
-        "next_steps",
-        "return_home"
+        "text_d6xPE3",
+        "text_aLtNV7",
+        "text_xmLeiK",
+        "text_kJ6wkH",
+        "button_7V4cLV"
       ],
+      "name": "t:names.custom_section",
       "settings": {
-        "background_color": "{{ settings.color_palette.background }}",
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 20,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100
       }
     }
   },
   "order": [
-    "main"
+    "main",
+    "section_yi6Xib"
   ]
 }
