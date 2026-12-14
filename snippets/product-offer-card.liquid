@@ -95,7 +95,7 @@
       {% if preview %}
         <span class="offer-card__button">{% if code != blank %}{{ 'me_picks.copy_and_shop' | t }}{% else %}{{ 'me_picks.get_offer' | t }}{% endif %}<span aria-hidden="true">↗</span></span>
       {% elsif valid_url %}
-        <a class="offer-card__button" href="{{ offer_url | escape }}" target="_blank" rel="noopener noreferrer" {% if code != blank %}on:click="/copyAndShop"{% endif %} aria-label="{% if code != blank %}{{ 'me_picks.copy_and_shop_for' | t: brand: brand | escape }}{% else %}{{ 'me_picks.get_offer_for' | t: brand: brand | escape }}{% endif %}">{% if code != blank %}{{ 'me_picks.copy_and_shop' | t }}{% else %}{{ 'me_picks.get_offer' | t }}{% endif %}<span aria-hidden="true">↗</span></a>
+        <a class="offer-card__button" href="{{ offer_url | escape }}" target="_blank" rel="noopener noreferrer nofollow" {% if code != blank %}on:click="/copyAndShop"{% endif %} aria-label="{% if code != blank %}{{ 'me_picks.copy_and_shop_for' | t: brand: brand | escape }}{% else %}{{ 'me_picks.get_offer_for' | t: brand: brand | escape }}{% endif %}">{% if code != blank %}{{ 'me_picks.copy_and_shop' | t }}{% else %}{{ 'me_picks.get_offer' | t }}{% endif %}<span aria-hidden="true">↗</span></a>
       {% endif %}
       {% unless preview %}<span class="visually-hidden" ref="status" role="status" aria-atomic="true"></span>{% endunless %}
     </offer-code-component>

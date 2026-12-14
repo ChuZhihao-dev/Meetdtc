@@ -1,0 +1,966 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "padding-block-start": 16,
+        "padding-block-end": 16
+      }
+    },
+    "product_hero_jiNakp": {
+      "type": "product-hero",
+      "blocks": {
+        "button_JayDDj": {
+          "type": "_product-hero-button",
+          "settings": {
+            "label": "Book a Free Growth Consultation →",
+            "link": "shopify://pages/contact",
+            "open_in_new_tab": false,
+            "style_class": "button-custom",
+            "custom_button_background": "#ffffff",
+            "custom_button_text": "#ffffff",
+            "custom_button_border": "rgba(0,0,0,0)",
+            "link_text_color": "",
+            "button_gradient": true,
+            "button_gradient_from": "#7a25c4",
+            "button_gradient_to": "#5e6eeb",
+            "button_gradient_angle": 90,
+            "button_gradient_start_position": 0,
+            "button_gradient_end_position": 100,
+            "button_icon_size": 16
+          },
+          "blocks": {}
+        },
+        "certifications": {
+          "type": "_product-hero-certifications",
+          "static": true,
+          "settings": {},
+          "blocks": {
+            "product_hero_certification_BfKbLf": {
+              "type": "_product-hero-certification",
+              "name": "t:product_hero.certification",
+              "settings": {
+                "image": "shopify://shop_images/klaviyo_transparent_9c1a_1.webp",
+                "title": "",
+                "description": ""
+              },
+              "blocks": {}
+            },
+            "product_hero_certification_VmPCGV": {
+              "type": "_product-hero-certification",
+              "name": "t:product_hero.certification",
+              "settings": {
+                "image": "shopify://shop_images/omnisend_transparent_5d2e_1.webp",
+                "title": "",
+                "description": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_hero_certification_BfKbLf",
+            "product_hero_certification_VmPCGV"
+          ]
+        },
+        "stats": {
+          "type": "_product-hero-stats",
+          "static": true,
+          "settings": {
+            "font": "montserrat_n4",
+            "text_color": "#000000",
+            "accent_color": "#772cc8",
+            "enable_animation": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "button_JayDDj"
+      ],
+      "name": "t:product_hero.name",
+      "settings": {
+        "show_certifications": true,
+        "certification_color": "#102653",
+        "eyebrow": "Email Marketing",
+        "heading": "Turn Email Into a \nPredictable Revenue Engine",
+        "heading_tag": "h1",
+        "description": "ME help DTC brands build a full-fidelity email marketing engine — from platform selection\n and system setup to lifecycle strategy and operations coaching — that lifts open rates, \nconversion and email's share of GMV, creating a second growth engine beyond paid traffic.",
+        "service_labels": "",
+        "background_from": "#f7e9f5",
+        "background_to": "#c7e2f4",
+        "text_color": "{{ settings.color_palette.foreground }}",
+        "accent_color": "#5932d4",
+        "desktop_button_colors": "showcase",
+        "heading_gradient": "linear-gradient(100deg, #5b34c6 0%, #8b45f0 50%, #2d6bff 100%)",
+        "description_color": "#6b6a6a",
+        "service_labels_color": "#3e4c81",
+        "horizontal_alignment": "center",
+        "padding-block-start": 60,
+        "padding-block-end": 80
+      }
+    },
+    "partner_brands_DxerX4": {
+      "type": "partner-brands",
+      "blocks": {
+        "brand_row_gj3PjM": {
+          "type": "_brand-row",
+          "settings": {
+            "logo_motion": "left"
+          },
+          "blocks": {
+            "brand_logo_ccFY4D": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/beatbot.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_xJGeRm": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/rokid.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_iDyBWK": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/shangri-la.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_RKJ4Ei": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/nongfu-spring.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_Lpfgqn": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/molly-tea.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_BHXJDi": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/dreame.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_DKDipg": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/firefly.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_jXmY3M": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/roborock.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "brand_logo_ccFY4D",
+            "brand_logo_xJGeRm",
+            "brand_logo_iDyBWK",
+            "brand_logo_RKJ4Ei",
+            "brand_logo_Lpfgqn",
+            "brand_logo_BHXJDi",
+            "brand_logo_DKDipg",
+            "brand_logo_jXmY3M"
+          ]
+        },
+        "brand_row_CJ4qrD": {
+          "type": "_brand-row",
+          "settings": {
+            "logo_motion": "right"
+          },
+          "blocks": {
+            "brand_logo_X9ptkQ": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/winona.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_4gAyGa": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/onwave.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_GQmK4d": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/segway.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_YFUBqx": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/tiktok.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_UTe8Mm": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/tencent.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_3QVhbg": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/haier.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_bwKrmP": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/midea.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_LGRUpa": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/creality.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "brand_logo_X9ptkQ",
+            "brand_logo_4gAyGa",
+            "brand_logo_GQmK4d",
+            "brand_logo_YFUBqx",
+            "brand_logo_UTe8Mm",
+            "brand_logo_3QVhbg",
+            "brand_logo_bwKrmP",
+            "brand_logo_LGRUpa"
+          ]
+        },
+        "brand_row_4ceQbE": {
+          "type": "_brand-row",
+          "settings": {
+            "logo_motion": "left"
+          },
+          "blocks": {
+            "brand_logo_E6MtBw": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/ireader.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_rkqN7m": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/game-bear.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_gedKrg": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/urban-revivo.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_KtpQRg": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/beneunder.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_zG8Air": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/tapo.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_RfGgMQ": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/iflytek.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_wHjFdg": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/ottocast.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_zyRGHk": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/ulanzi.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "brand_logo_E6MtBw",
+            "brand_logo_rkqN7m",
+            "brand_logo_gedKrg",
+            "brand_logo_KtpQRg",
+            "brand_logo_zG8Air",
+            "brand_logo_RfGgMQ",
+            "brand_logo_wHjFdg",
+            "brand_logo_zyRGHk"
+          ]
+        }
+      },
+      "block_order": [
+        "brand_row_gj3PjM",
+        "brand_row_CJ4qrD",
+        "brand_row_4ceQbE"
+      ],
+      "name": "t:names.partner_brands",
+      "settings": {
+        "heading": "<p>Trusted by <strong>Leading Brands</strong></p>",
+        "heading_position": "overlay",
+        "font": "var(--font-heading--family)",
+        "font_size": "2.5rem",
+        "weight": "600",
+        "line_height": "1.4",
+        "letter_spacing": "normal",
+        "alignment": "center",
+        "wrap": "pretty",
+        "two_tone_heading": true,
+        "heading_color": "#111111",
+        "heading_accent_color": "#5b34c6",
+        "gradient_text": true,
+        "background_gradient_from": "{{ settings.color_palette.background }}",
+        "background_gradient_to": "{{ settings.color_palette.background }}",
+        "background_gradient_angle": 160,
+        "thickness": 0.5,
+        "divider_color": "#707070",
+        "width_percent": 100,
+        "logo_gap": 78,
+        "row_gap": 40,
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      }
+    },
+    "business_challenge_iR7zkb": {
+      "type": "business-challenge",
+      "blocks": {
+        "business_challenge_item_XDJAAj": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "1. You keep buying traffic while your list stays unused",
+            "description": "<p>We turn existing subscribers into a revenue channel beyond paid traffic.</p>",
+            "link": "",
+            "marker": "1"
+          },
+          "blocks": {}
+        },
+        "business_challenge_item_fgEXyy": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "2. Emails get sent but nobody opens them",
+            "description": "<p>We rebuild subject lines, content and targeting with data-backed improvements.</p>",
+            "link": "",
+            "marker": "2"
+          },
+          "blocks": {}
+        },
+        "business_challenge_item_YMxyyL": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "3. Carts are abandoned and never recovered",
+            "description": "<p>&nbsp;We set up automated flows that bring shoppers back to checkout.</p>",
+            "link": "",
+            "marker": "3"
+          },
+          "blocks": {}
+        },
+        "business_challenge_item_WaNjic": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "4. New subscribers never hear from you again",
+            "description": "<p>We design lifecycle journeys that turn sign-ups into first-time buyers.</p>",
+            "link": "",
+            "marker": "3"
+          },
+          "blocks": {}
+        },
+        "business_challenge_item_m3pzPp": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "5. You have a tool but no playbook",
+            "description": "<p>We plan, create and optimize campaigns so email stops being guesswork.</p>",
+            "link": "",
+            "marker": "3"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "business_challenge_item_XDJAAj",
+        "business_challenge_item_fgEXyy",
+        "business_challenge_item_YMxyyL",
+        "business_challenge_item_WaNjic",
+        "business_challenge_item_m3pzPp"
+      ],
+      "name": "t:names.business_challenge",
+      "settings": {
+        "eyebrow": "BUSINESS CHALLENGE",
+        "heading": "Your Emails Are Quiet — and Every Silent Subscriber Is a Missed Sale",
+        "center_text": "GROWTH\nPOTENTIAL",
+        "caption": "Existing potential is not being fully converted into business value.",
+        "font": "var(--font-heading--family)",
+        "font_size": "2.5rem",
+        "gradient_text": true,
+        "heading_gradient": "",
+        "background_color": "rgba(0,0,0,0)",
+        "text_color": "#000000",
+        "accent_color": "#7222c1",
+        "description_color": "#6b6b6b",
+        "caption_color": "#686868",
+        "center_text_color": "#ffffff",
+        "divider_color": "#000000",
+        "center_tint": "",
+        "initial_visible_items": 4,
+        "sticky_figure": true,
+        "enable_animation": true,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "our_approach_dJQKw8": {
+      "type": "our-approach",
+      "name": "t:our_approach.name",
+      "settings": {
+        "eyebrow": "OUR APPROACH",
+        "heading": "One C.A.R.E. Engine — From Subscriber to Repeat Revenue.",
+        "body_primary": "<p>Our approach is a full-lifecycle engine built on C.A.R.E. — Capture, Activate, Retain, Expand — covering pop-up collection, automated flows, segmented campaigns and continuous optimization, with the right platform (Klaviyo, Omnisend or Stream) chosen objectively for your business.</p>",
+        "body_secondary": "<p>This guarantees every email is data-driven and every change is A/B tested before it goes live, avoiding the common traps of poor deliverability, untargeted blasts and platforms nobody knows how to operate.</p>",
+        "image": "shopify://shop_images/edm_our-approach.png",
+        "image_alt": "",
+        "font": "montserrat_n5",
+        "text_color": "#000000",
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 95%)",
+        "background": "",
+        "padding-block-start": 80,
+        "padding-block-end": 80,
+        "padding_mobile_top": 40,
+        "padding_mobile_bottom": 40,
+        "enable_reveal": true
+      }
+    },
+    "service_scope_VaDYAw": {
+      "type": "service-scope",
+      "blocks": {
+        "card_ETxkQz": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "heading": "EDM Diagnosis",
+            "description": "<p>We assess your collection, flows, campaigns and segmentation; you get a prioritized growth roadmap.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_wKwRVy": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "heading": "Platform Selection & System Setup",
+            "description": "<p>We choose and configure the right platform; you get a live email system with brand assets and tracking in place.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_jTHQUi": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "heading": "Data & Tag System",
+            "description": "<p>We structure profile fields, tags and consent status; you get clean, segmentable subscriber data.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_HJg9Ee": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "heading": "Collection & Pop-up Optimization",
+            "description": "<p>We design sign-up pop-ups, forms and teaser bars; you get higher subscription rates and a growing owned audience.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_xg8a6q": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "heading": "Lifecycle Flow Building",
+            "description": "<p>We build welcome, abandoned-cart, browse-abandonment, post-purchase and win-back journeys; you get automated emails that convert around the clock.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_nMqphe": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "heading": "Campaign Planning & Execution",
+            "description": "<p>We plan the marketing calendar, write copy and design emails; you get on-time, on-brand campaigns with A/B testing built in.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_JAzWDX": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "heading": "Audience Segmentation",
+            "description": "<p>We layer users by RFM, activity and purchase behavior; you get precise messages for every audience.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_erfekD": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "heading": "A/B Testing & Optimization",
+            "description": "<p>We test subject lines, content, timing and layouts; you get proven winners and continuous improvement.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_86xVqA": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "heading": "Reporting & Deliverability",
+            "description": "<p>We configure SPF/DKIM/DMARC and track open, click, conversion and revenue; you get 95%+ inbox placement and monthly reports.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        }
+      },
+      "block_order": [
+        "card_ETxkQz",
+        "card_wKwRVy",
+        "card_jTHQUi",
+        "card_HJg9Ee",
+        "card_xg8a6q",
+        "card_nMqphe",
+        "card_JAzWDX",
+        "card_erfekD",
+        "card_86xVqA"
+      ],
+      "name": "t:service_scope.name",
+      "settings": {
+        "layout": "standard",
+        "eyebrow": "SERVICE SCOPE",
+        "heading": "What Is Included",
+        "description": "<p>one complete email system, from strategy and setup to content, delivery and analysis.</p>",
+        "tab_1_label": "Shopify",
+        "tab_1_heading": "",
+        "tab_1_description": "",
+        "tab_1_note": "",
+        "tab_2_label": "WordPress",
+        "tab_2_heading": "",
+        "tab_2_description": "",
+        "tab_2_note": "",
+        "font": "montserrat_n4",
+        "text_color": "#000000",
+        "card_heading_color": "#241c52",
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 95%)",
+        "background": "rgba(230, 236, 255, 0.6\n)",
+        "card_background": "#ffffff",
+        "card_opacity": 58,
+        "card_border": "#ffffff",
+        "card_radius": 13,
+        "column_gap": 24,
+        "row_gap": 24,
+        "padding-block-start": 80,
+        "padding-block-end": 80,
+        "padding_mobile_top": 40,
+        "padding_mobile_bottom": 40,
+        "enable_reveal": true
+      }
+    },
+    "delivery_process_Adtgjg": {
+      "type": "delivery-process",
+      "blocks": {
+        "step_PMTbKg": {
+          "type": "step",
+          "settings": {
+            "heading": "Warm-Up",
+            "description": "<p>We set up the platform, domain authentication (SPF/DKIM/DMARC), pop-ups and core flows; you get a fully configured system with 95%+ deliverability.</p>",
+            "deliverable": ""
+          }
+        },
+        "step_RK4exK": {
+          "type": "step",
+          "settings": {
+            "heading": "Ramp-Up",
+            "description": "<p>We launch campaigns, run A/B tests and fine-tune flows; you get rising open rates and a validated sending rhythm.<br/><br/></p>",
+            "deliverable": ""
+          }
+        },
+        "step_jFFWg7": {
+          "type": "step",
+          "settings": {
+            "heading": "Steady State",
+            "description": "<p>We run weekly plan-execute-review cycles; you get monthly reports, quarterly reviews and continuous ROI growth.</p>",
+            "deliverable": ""
+          }
+        }
+      },
+      "block_order": [
+        "step_PMTbKg",
+        "step_RK4exK",
+        "step_jFFWg7"
+      ],
+      "name": "Delivery process",
+      "settings": {
+        "eyebrow": "DELIVERY PROCESS",
+        "heading": "A proven three-phase delivery that gets your email engine live within weeks.",
+        "description": "<p>Every phase ends with a clear deliverable and a client sign-off, so you always know what's running and what's next.</p>",
+        "background": "",
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 95%)",
+        "text_color": "#000000",
+        "accent_color": "#9621c4",
+        "step_gap": 60,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "featured_client_story_ChKJVj": {
+      "type": "featured-client-story",
+      "blocks": {
+        "client_story_metric_zLRcgq": {
+          "type": "_client-story-metric",
+          "settings": {
+            "value": "+40%",
+            "label": "EDM GMV growth"
+          },
+          "blocks": {}
+        },
+        "client_story_metric_MwnYiR": {
+          "type": "_client-story-metric",
+          "settings": {
+            "value": "22%+",
+            "label": "EDM GMV share"
+          },
+          "blocks": {}
+        },
+        "client_story_benefit_kimBeg": {
+          "type": "_client-story-benefit",
+          "name": "t:client_story.benefit_name",
+          "settings": {
+            "heading": "full lifecycle coverage",
+            "description": "Nurture touchpoints"
+          },
+          "blocks": {}
+        },
+        "client_story_benefit_q4UNpf": {
+          "type": "_client-story-benefit",
+          "name": "t:client_story.benefit_name",
+          "settings": {
+            "heading": "shortened for high-intent buyers",
+            "description": "Decision cycle"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "client_story_metric_zLRcgq",
+        "client_story_metric_MwnYiR",
+        "client_story_benefit_kimBeg",
+        "client_story_benefit_q4UNpf"
+      ],
+      "name": "t:client_story.name",
+      "settings": {
+        "layout": "card",
+        "eyebrow": "FEATURED CLIENT STORY",
+        "heading": "Furniture Brand Achieved 2× Email GMV Share with Lifecycle Marketing",
+        "description": "<p>A furniture brand faced long buying cycles and low email revenue. ME built lifecycle flows and personalised nurturing, growing email GMV by 40%+ and doubling its GMV share to over 22% in three months.<br/></p>",
+        "image": "shopify://shop_images/email-marketing-furniture-cover_31bb0f64-3d20-403b-97e4-8c7d8b585c50.png",
+        "image_alt": "",
+        "link_label": "View Case Study",
+        "link": "https://meetdtc-40icat5f.myshopify.com/blogs/our-work/seo-aeo",
+        "font": "montserrat_n5",
+        "text_color": "#000000",
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 95%)",
+        "background": "",
+        "panel_background": "linear-gradient(105.9376deg, rgba(19, 98, 250, 0.05) 3.724%, rgba(109, 40, 217, 0.05) 96.276%)",
+        "accent_color": "#6d28d9",
+        "media_background": "#fdfdfd",
+        "button_background": "#6d28d9",
+        "button_text_color": "#ffffff",
+        "card_radius": 28,
+        "padding-block-start": 80,
+        "padding-block-end": 80,
+        "enable_reveal": false
+      }
+    },
+    "faq_XyKTzC": {
+      "type": "faq",
+      "blocks": {
+        "faq_row_XdLKBG": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q1.  Do we need an existing email tool to start?",
+            "answer": "<p>No. We start with a free diagnosis and recommend the right platform objectively — Klaviyo, Omnisend or Stream — and many clients go live within 2 weeks.</p>",
+            "open_by_default": true
+          },
+          "blocks": {}
+        },
+        "faq_row_ckALeW": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q2. How long until we see results?",
+            "answer": "<p>Systems go live in 1–2 weeks; open-rate gains typically show in the first month, and meaningful GMV contribution builds within 2–3 months.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_8DWdMn": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q3. What results can we expect?",
+            "answer": "<p>In one 3C brand, average open rate reached 65%+ and EDM GMV contribution grew 64%+ YoY. Across clients, EDM + SMS typically drives 20–35% of site GMV.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_6Vcq7e": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q4.  Is this only for big brands?",
+            "answer": "<p>No. We offer flexible engagement — free guidance, strategy coaching, full managed operations or KPI-based pricing — from mid-size DTC brands to enterprises.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_idcK38": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q5. Do you just send emails?",
+            "answer": "<p>No. We deliver strategy, system setup, lifecycle flows, campaign content, segmentation and monthly analysis with a dedicated expert team.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_mtDEQH": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q6. Will our emails actually reach the inbox?",
+            "answer": "<p>We&nbsp;help&nbsp;your&nbsp;emails&nbsp;reach&nbsp;the&nbsp;inbox&nbsp;through&nbsp;proper&nbsp;domain&nbsp;authentication,&nbsp;list&nbsp;hygiene,&nbsp;engaged&nbsp;audience&nbsp;targeting&nbsp;and&nbsp;a&nbsp;sending&nbsp;plan&nbsp;suited&nbsp;to&nbsp;your&nbsp;account.&nbsp;We&nbsp;monitor&nbsp;delivery,&nbsp;bounces&nbsp;and&nbsp;spam&nbsp;complaints,&nbsp;and&nbsp;adjust&nbsp;as&nbsp;needed.&nbsp;Inbox&nbsp;placement&nbsp;depends&nbsp;on&nbsp;sender&nbsp;reputation&nbsp;and&nbsp;mailbox&nbsp;provider&nbsp;filtering,&nbsp;so&nbsp;no&nbsp;provider&nbsp;can&nbsp;guarantee&nbsp;every&nbsp;email&nbsp;will&nbsp;reach&nbsp;the&nbsp;inbox.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_TfzdMb": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q7. How do you handle data and compliance?",
+            "answer": "<p>We follow GDPR, CAN-SPAM and CASL, set up double opt-in and preference centers, and keep transactional and marketing emails clearly separated.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_CGMX33": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q8.  Which platforms do you work with?",
+            "answer": "<p>Klaviyo (Platinum Master Partner), Omnisend (certified partner), Stream and more — we match the tool to your budget, team and goals.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_H88kCk": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q9. What if we already have an email program?",
+            "answer": "<p>We diagnose what's working and what isn't, then migrate and optimize — one 3C client lifted click rate 500%+ and conversion 750%+ after switching to us.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_ABzErp": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q10.  How do you measure success?",
+            "answer": "<p>We track open rate, click rate, conversion, unsubscribe and complaint rates, plus EDM-attributed revenue, and review them with you monthly.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "faq_row_XdLKBG",
+        "faq_row_ckALeW",
+        "faq_row_8DWdMn",
+        "faq_row_6Vcq7e",
+        "faq_row_idcK38",
+        "faq_row_mtDEQH",
+        "faq_row_TfzdMb",
+        "faq_row_CGMX33",
+        "faq_row_H88kCk",
+        "faq_row_ABzErp"
+      ],
+      "name": "t:names.faq_section",
+      "settings": {
+        "layout_style": "cards",
+        "eyebrow": "FAQ",
+        "heading": "<p>About Working With ME</p>",
+        "description": "<p>How we work, what we cover, and what happens after you get in touch.</p>",
+        "font": "var(--font-heading--family)",
+        "font_size": "2.5rem",
+        "weight": "600",
+        "line_height": "1.2",
+        "wrap": "balance",
+        "gradient_text": true,
+        "background_gradient_from": "rgba(0,0,0,0)",
+        "background_gradient_to": "rgba(0,0,0,0)",
+        "background_gradient_angle": 104,
+        "row_background": "{{ settings.color_palette.background }}",
+        "row_background_opacity": 60,
+        "row_radius": 16,
+        "row_gap": 8,
+        "question_color": "#8b45f0",
+        "answer_color": "#595959",
+        "icon_color": "#3f4eff",
+        "heading_gap": 52,
+        "list_max_width": 1140,
+        "padding-block-start": 80,
+        "padding-block-end": 80,
+        "row_radius_mobile": 12
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "product_hero_jiNakp",
+    "partner_brands_DxerX4",
+    "business_challenge_iR7zkb",
+    "our_approach_dJQKw8",
+    "service_scope_VaDYAw",
+    "delivery_process_Adtgjg",
+    "featured_client_story_ChKJVj",
+    "faq_XyKTzC"
+  ]
+}

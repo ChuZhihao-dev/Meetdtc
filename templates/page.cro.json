@@ -1,0 +1,922 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "padding-block-start": 16,
+        "padding-block-end": 16
+      }
+    },
+    "showcase_hero_dVwgWJ": {
+      "type": "showcase-hero",
+      "blocks": {
+        "product_hero_button_PWHFcE": {
+          "type": "_product-hero-button",
+          "settings": {
+            "label": "Book a Free Growth Consultation →",
+            "link": "#growth-diagnosis",
+            "open_in_new_tab": false,
+            "style_class": "button-custom",
+            "custom_button_background": "#5932d4",
+            "custom_button_text": "#ffffff",
+            "custom_button_border": "#5932d4",
+            "link_text_color": "",
+            "button_gradient": false,
+            "button_gradient_from": "#6366f1",
+            "button_gradient_to": "#772cc7",
+            "button_gradient_angle": 90,
+            "button_gradient_start_position": 0,
+            "button_gradient_end_position": 100,
+            "button_icon_size": 16
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "product_hero_button_PWHFcE"
+      ],
+      "name": "t:showcase_hero.name",
+      "settings": {
+        "layout_style": "center",
+        "section_height": "auto",
+        "eyebrow": "Conversion Rate Optimization",
+        "heading": "Turn more of your existing\n traffic into revenue.",
+        "heading_tag": "h1",
+        "description": "ME combine data analysis with user behavior insight to find conversion barriers, then validate every improvement with A/B testing — continuously lifting add-to-cart, checkout and conversion rates across your store.",
+        "show_demo": false,
+        "partner_logo": "shopify://shop_images/shopify_platinum_partner.svg",
+        "partner_logo_width_desktop": 220,
+        "partner_logo_width_mobile": 156,
+        "partner_text": "Shopify Platinum Partner · Shopify’s highest partner tier",
+        "background_from": "#f7e9f5",
+        "background_to": "#c7e2f4",
+        "accent_color": "#5932d4",
+        "text_color": "{{ settings.color_palette.foreground }}",
+        "padding-block-start": 60,
+        "padding-block-end": 80,
+        "animate": true,
+        "duration": 600,
+        "delay": 0
+      }
+    },
+    "partner_brands_VMpU97": {
+      "type": "partner-brands",
+      "blocks": {
+        "brand_row_bQWVhL": {
+          "type": "_brand-row",
+          "settings": {
+            "logo_motion": "left"
+          },
+          "blocks": {
+            "brand_logo_h9pAfx": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/beatbot.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_cErKB6": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/rokid.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_3iDygj": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/shangri-la.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_jiyK7y": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/nongfu-spring.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_tyEfDn": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/molly-tea.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_NErCjz": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/dreame.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_kHAzBB": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/firefly.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_atYY8p": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/roborock.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "brand_logo_h9pAfx",
+            "brand_logo_cErKB6",
+            "brand_logo_3iDygj",
+            "brand_logo_jiyK7y",
+            "brand_logo_tyEfDn",
+            "brand_logo_NErCjz",
+            "brand_logo_kHAzBB",
+            "brand_logo_atYY8p"
+          ]
+        },
+        "brand_row_JBdcwG": {
+          "type": "_brand-row",
+          "settings": {
+            "logo_motion": "right"
+          },
+          "blocks": {
+            "brand_logo_fPwbqY": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/winona.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_aKbMTi": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/onwave.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_hTBEUG": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/segway.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_C6nyj7": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/tiktok.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_DEWmkL": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/tencent.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_jTz9x7": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/haier.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_3m38Kf": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/midea.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_tceDnx": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/creality.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "brand_logo_fPwbqY",
+            "brand_logo_aKbMTi",
+            "brand_logo_hTBEUG",
+            "brand_logo_C6nyj7",
+            "brand_logo_DEWmkL",
+            "brand_logo_jTz9x7",
+            "brand_logo_3m38Kf",
+            "brand_logo_tceDnx"
+          ]
+        },
+        "brand_row_cVWXA6": {
+          "type": "_brand-row",
+          "settings": {
+            "logo_motion": "left"
+          },
+          "blocks": {
+            "brand_logo_BX9qFG": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/ireader.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_kk44Af": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/game-bear.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_XMFnW3": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/urban-revivo.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_JHUCHd": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/beneunder.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_nhzxrt": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/tapo.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_XLPwjr": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/iflytek.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_hXAd8B": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/ottocast.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_gGAj9D": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/ulanzi.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "brand_logo_BX9qFG",
+            "brand_logo_kk44Af",
+            "brand_logo_XMFnW3",
+            "brand_logo_JHUCHd",
+            "brand_logo_nhzxrt",
+            "brand_logo_XLPwjr",
+            "brand_logo_hXAd8B",
+            "brand_logo_gGAj9D"
+          ]
+        }
+      },
+      "block_order": [
+        "brand_row_bQWVhL",
+        "brand_row_JBdcwG",
+        "brand_row_cVWXA6"
+      ],
+      "name": "t:names.partner_brands",
+      "settings": {
+        "heading": "<p>Trusted by <strong>Leading Brands</strong></p>",
+        "heading_position": "overlay",
+        "font": "var(--font-heading--family)",
+        "font_size": "2.5rem",
+        "weight": "600",
+        "line_height": "1.4",
+        "letter_spacing": "normal",
+        "alignment": "center",
+        "wrap": "pretty",
+        "two_tone_heading": true,
+        "heading_color": "#111111",
+        "heading_accent_color": "#5b34c6",
+        "gradient_text": true,
+        "background_gradient_from": "{{ settings.color_palette.background }}",
+        "background_gradient_to": "{{ settings.color_palette.background }}",
+        "background_gradient_angle": 160,
+        "thickness": 0.5,
+        "divider_color": "#707070",
+        "width_percent": 100,
+        "logo_gap": 78,
+        "row_gap": 40,
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      }
+    },
+    "business_challenge_iR7zkb": {
+      "type": "business-challenge",
+      "blocks": {
+        "business_challenge_item_XDJAAj": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "1. Visitors leave without buying",
+            "description": "<p>We find the friction and fix it with data-backed page changes.</p>",
+            "link": "",
+            "marker": "1"
+          },
+          "blocks": {}
+        },
+        "business_challenge_item_fgEXyy": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "2. Carts get filled but never paid",
+            "description": "<p>We optimize the path to checkout with tested improvements.</p>",
+            "link": "",
+            "marker": "2"
+          },
+          "blocks": {}
+        },
+        "business_challenge_item_YMxyyL": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "3.  Users drop out somewhere in the journey",
+            "description": "<p>We map the funnel and repair every broken step.</p>",
+            "link": "",
+            "marker": "3"
+          },
+          "blocks": {}
+        },
+        "business_challenge_item_WaNjic": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "4. The site feels hard to trust or use",
+            "description": "<p>We redesign key pages based on real user behavior.</p>",
+            "link": "",
+            "marker": "3"
+          },
+          "blocks": {}
+        },
+        "business_challenge_item_m3pzPp": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "5.  Redesigns are decided by feeling",
+            "description": "<p>We validate every change with A/B tests before launch.</p>",
+            "link": "",
+            "marker": "3"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "business_challenge_item_XDJAAj",
+        "business_challenge_item_fgEXyy",
+        "business_challenge_item_YMxyyL",
+        "business_challenge_item_WaNjic",
+        "business_challenge_item_m3pzPp"
+      ],
+      "name": "t:names.business_challenge",
+      "settings": {
+        "eyebrow": "BUSINESS CHALLENGE",
+        "heading": "You're paying for traffic that never converts.",
+        "center_text": "GROWTH\nPOTENTIAL",
+        "caption": "Existing potential is not being fully converted into business value.",
+        "font": "var(--font-heading--family)",
+        "font_size": "2.5rem",
+        "gradient_text": true,
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
+        "background_color": "rgba(0,0,0,0)",
+        "text_color": "#000000",
+        "accent_color": "#7222c1",
+        "description_color": "#6b6b6b",
+        "caption_color": "#686868",
+        "center_text_color": "#ffffff",
+        "divider_color": "#000000",
+        "center_tint": "",
+        "initial_visible_items": 4,
+        "sticky_figure": true,
+        "enable_animation": true,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "our_approach_dJQKw8": {
+      "type": "our-approach",
+      "name": "t:our_approach.name",
+      "settings": {
+        "eyebrow": "OUR APPROACH",
+        "heading": "Data first. Test everything. Scale what wins.",
+        "body_primary": "<p>Our approach is a six-step closed loop — data insight, user research, optimization hypothesis, page design, A/B testing and conversion growth — focused on validated changes rather than guesses, with both conversion and price testing in scope.<br/><br/></p>",
+        "body_secondary": "<p>This guarantees every optimization is proven by real data before it goes live, avoiding the common pitfall of redesigning by instinct and shipping versions that don't move the numbers.<br/><br/></p>",
+        "image": "shopify://shop_images/cro_our-approach.png",
+        "image_alt": "",
+        "font": "montserrat_n5",
+        "text_color": "#000000",
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
+        "background": "",
+        "padding-block-start": 80,
+        "padding-block-end": 80,
+        "padding_mobile_top": 40,
+        "padding_mobile_bottom": 40,
+        "enable_reveal": true
+      }
+    },
+    "service_scope_VaDYAw": {
+      "type": "service-scope",
+      "blocks": {
+        "card_ETxkQz": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Conversion Data Diagnosis",
+            "description": "<p>We analyze GA4, heatmaps and user paths; you get a prioritized list of conversion barriers.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_wKwRVy": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "User Research",
+            "description": "<p>We study real visitor behavior and feedback; you get clear insight into why users drop off.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_jTHQUi": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Optimization Hypotheses",
+            "description": "<p>We turn insights into testable assumptions; you get a structured optimization roadmap.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_HJg9Ee": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Page Optimization Design",
+            "description": "<p>We design optimized page variants; you get redesigns that reduce decision friction.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_xg8a6q": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "A/B Test Setup & Execution",
+            "description": "<p>We configure traffic split and multivariate experiments; you get statistically reliable results.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_nMqphe": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Tracking & Fine-grained Data",
+            "description": "<p>We set up precise conversion and key-behavior tracking; you get clear data on every variant.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_arTm9i": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Iteration & Winning Release",
+            "description": "<p>We iterate variants until a winner emerges; you get the best-performing version live.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_mxgcYn": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Price Testing",
+            "description": "<p>We test price and margin scenarios; you get validated pricing that lifts revenue per visitor.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_6hNiPV": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Ongoing Optimization Retainer",
+            "description": "<p>We run monthly cycles every 2–3 weeks; you get continuous conversion growth.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        }
+      },
+      "block_order": [
+        "card_ETxkQz",
+        "card_wKwRVy",
+        "card_jTHQUi",
+        "card_HJg9Ee",
+        "card_xg8a6q",
+        "card_nMqphe",
+        "card_arTm9i",
+        "card_mxgcYn",
+        "card_6hNiPV"
+      ],
+      "name": "t:service_scope.name",
+      "settings": {
+        "layout": "standard",
+        "scroll_gallery": false,
+        "eyebrow": "SERVICE SCOPE",
+        "heading": "What Is Included",
+        "description": "<p>From diagnosis to continuous growth, one complete optimization system.<br/><br/></p>",
+        "tab_1_label": "Shopify",
+        "tab_1_heading": "",
+        "tab_1_description": "",
+        "tab_1_note": "",
+        "tab_2_label": "WordPress",
+        "tab_2_heading": "",
+        "tab_2_description": "",
+        "tab_2_note": "",
+        "font": "montserrat_n4",
+        "text_color": "#000000",
+        "card_heading_color": "#241c52",
+        "accent_color": "#5b34c6",
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
+        "background": "rgba(230, 236, 255, 0.6\n)",
+        "card_background": "#ffffff",
+        "card_opacity": 58,
+        "card_border": "#ffffff",
+        "card_radius": 13,
+        "column_gap": 24,
+        "row_gap": 24,
+        "padding-block-start": 80,
+        "padding-block-end": 80,
+        "padding_mobile_top": 40,
+        "padding_mobile_bottom": 40,
+        "enable_reveal": true
+      }
+    },
+    "delivery_process_Adtgjg": {
+      "type": "delivery-process",
+      "blocks": {
+        "step_PMTbKg": {
+          "type": "step",
+          "settings": {
+            "heading": "Data Insight",
+            "description": "<p>We analyze GA4 and heatmaps to find conversion barriers.</p>",
+            "deliverable": ""
+          }
+        },
+        "step_RK4exK": {
+          "type": "step",
+          "settings": {
+            "heading": "User Research",
+            "description": "<p>We study real behavior to understand why users drop off.</p>",
+            "deliverable": ""
+          }
+        },
+        "step_jFFWg7": {
+          "type": "step",
+          "settings": {
+            "heading": "Hypothesis",
+            "description": "<p>We turn insights into prioritized, testable assumptions.</p>",
+            "deliverable": ""
+          }
+        },
+        "step_tL7iNB": {
+          "type": "step",
+          "settings": {
+            "heading": "Page Design",
+            "description": "<p>We build optimized page variants ready for testing.</p>",
+            "deliverable": ""
+          }
+        },
+        "step_Qb6M37": {
+          "type": "step",
+          "settings": {
+            "heading": "A/B Testing",
+            "description": "<p>We run experiments to identify the winning version.</p>",
+            "deliverable": ""
+          }
+        },
+        "step_JNQR3T": {
+          "type": "step",
+          "settings": {
+            "heading": "Conversion Growth",
+            "description": "<p>&nbsp;We publish the winner and start the next cycle.</p>",
+            "deliverable": ""
+          }
+        }
+      },
+      "block_order": [
+        "step_PMTbKg",
+        "step_RK4exK",
+        "step_jFFWg7",
+        "step_tL7iNB",
+        "step_Qb6M37",
+        "step_JNQR3T"
+      ],
+      "name": "Delivery process",
+      "settings": {
+        "eyebrow": "DELIVERY PROCESS",
+        "heading": "A proven six-step loop that turns insights into verified conversion wins.",
+        "description": "<p>Every change is validated by real data before it goes live — no more redesigning by guesswork.</p>",
+        "background": "",
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
+        "text_color": "#000000",
+        "accent_color": "#9621c4",
+        "step_gap": 60,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "featured_client_story_ChKJVj": {
+      "type": "featured-client-story",
+      "blocks": {
+        "client_story_metric_zLRcgq": {
+          "type": "_client-story-metric",
+          "settings": {
+            "value": "+42%",
+            "label": "Add-to-cart rate"
+          },
+          "blocks": {}
+        },
+        "client_story_metric_jtqQkg": {
+          "type": "_client-story-metric",
+          "settings": {
+            "value": "+11.64%",
+            "label": "Conversion"
+          },
+          "blocks": {}
+        },
+        "client_story_metric_MwnYiR": {
+          "type": "_client-story-metric",
+          "settings": {
+            "value": "+209",
+            "label": "Month Orders"
+          },
+          "blocks": {}
+        },
+        "client_story_metric_JWPK8E": {
+          "type": "_client-story-metric",
+          "settings": {
+            "value": "+$17,178",
+            "label": "Month Revenue"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "client_story_metric_zLRcgq",
+        "client_story_metric_jtqQkg",
+        "client_story_metric_MwnYiR",
+        "client_story_metric_JWPK8E"
+      ],
+      "name": "t:client_story.name",
+      "settings": {
+        "layout": "card",
+        "eyebrow": "FEATURED CLIENT STORY",
+        "heading": "A Laser Equipment Brand Achieved 42% Higher Add-to-Cart Rate with CRO",
+        "description": "<p>Customers needed an easier way to compare product packages. ME added a “What’s in the Box?” popup and ran an A/B test. During the test period, the optimized page achieved a 42% higher add-to-cart rate and a 3.25% higher average order value than the control.</p>",
+        "image": "shopify://shop_images/CRO.png",
+        "image_alt": "",
+        "link_label": "View Case Study",
+        "link": "https://meetdtc-40icat5f.myshopify.com/blogs/our-work/laser-equipment-package-selection-cro",
+        "font": "montserrat_n5",
+        "text_color": "#000000",
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%), 240, 1) 85%)",
+        "background": "",
+        "panel_background": "linear-gradient(105.9376deg, rgba(19, 98, 250, 0.05) 3.724%, rgba(109, 40, 217, 0.05) 96.276%)",
+        "accent_color": "#6d28d9",
+        "media_background": "#fdfdfd",
+        "button_background": "#6d28d9",
+        "button_text_color": "#ffffff",
+        "card_radius": 28,
+        "padding-block-start": 80,
+        "padding-block-end": 80,
+        "enable_reveal": false
+      }
+    },
+    "faq_XyKTzC": {
+      "type": "faq",
+      "blocks": {
+        "faq_row_XdLKBG": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q1. Do we need a professional A/B testing tool?",
+            "answer": "<p>No. Without a tool, we run two-version tests with GA4 and lightweight tracking; with a tool, we run multivariate experiments.</p>",
+            "open_by_default": true
+          },
+          "blocks": {}
+        },
+        "faq_row_ckALeW": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q2. How long does one test take?",
+            "answer": "<p>One experiment takes about 3–5 weeks, including 2–3 weeks of testing; retainer cycles run every 2–3 weeks.<br/></p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_8DWdMn": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q3. What if no version beats the original?",
+            "answer": "<p>We extend the service for free until a winning page is found — that's our delivery guarantee.<br/></p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_6Vcq7e": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q4. Can you test pricing?",
+            "answer": "<p>Yes. Price testing covers AOV and margin — one client saw conversion +11.64% and +$17,178 monthly revenue.<br/><br/></p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_idcK38": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q5. How much traffic do we need?",
+            "answer": "<p>New sites can start with the no-tool mode; sites with 50K+ monthly visitors unlock advanced multivariate testing.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_mtDEQH": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q7.  Which industries does this fit?",
+            "answer": "<p>3C, home, apparel, beauty, auto parts and more — it also combines with web build, SEO, EDM and membership.<br/><br/></p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "faq_row_XdLKBG",
+        "faq_row_ckALeW",
+        "faq_row_8DWdMn",
+        "faq_row_6Vcq7e",
+        "faq_row_idcK38",
+        "faq_row_mtDEQH"
+      ],
+      "name": "t:names.faq_section",
+      "settings": {
+        "layout_style": "cards",
+        "eyebrow": "FAQ",
+        "heading": "<p>About Working With ME</p>",
+        "description": "<p>How we work, what we cover, and what happens after you get in touch.</p>",
+        "font": "var(--font-heading--family)",
+        "font_size": "2.5rem",
+        "weight": "600",
+        "line_height": "1.2",
+        "wrap": "balance",
+        "gradient_text": true,
+        "background_gradient_from": "rgba(0,0,0,0)",
+        "background_gradient_to": "rgba(0,0,0,0)",
+        "background_gradient_angle": 104,
+        "row_background": "{{ settings.color_palette.background }}",
+        "row_background_opacity": 60,
+        "row_radius": 16,
+        "row_gap": 8,
+        "question_color": "#8b45f0",
+        "answer_color": "#595959",
+        "icon_color": "#3f4eff",
+        "heading_gap": 52,
+        "list_max_width": 1140,
+        "padding-block-start": 80,
+        "padding-block-end": 80,
+        "row_radius_mobile": 12
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "showcase_hero_dVwgWJ",
+    "partner_brands_VMpU97",
+    "business_challenge_iR7zkb",
+    "our_approach_dJQKw8",
+    "service_scope_VaDYAw",
+    "delivery_process_Adtgjg",
+    "featured_client_story_ChKJVj",
+    "faq_XyKTzC"
+  ]
+}

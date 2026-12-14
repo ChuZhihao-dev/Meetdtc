@@ -1,0 +1,1019 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "padding-block-start": 16,
+        "padding-block-end": 16
+      }
+    },
+    "page_background_n8zJR6": {
+      "type": "page-background",
+      "disabled": true,
+      "name": "t:names.page_background",
+      "settings": {
+        "background_type": "gradient",
+        "background_color": "#ffffff",
+        "gradient_color_from": "#f7eaf3",
+        "gradient_color_to": "#dbe5f3",
+        "gradient_angle": 176
+      }
+    },
+    "product_hero_jiNakp": {
+      "type": "product-hero",
+      "blocks": {
+        "button_JayDDj": {
+          "type": "_product-hero-button",
+          "settings": {
+            "label": "Book a Free Growth Consultation →",
+            "link": "#growth-diagnosis",
+            "open_in_new_tab": false,
+            "style_class": "button-custom",
+            "custom_button_background": "#ffffff",
+            "custom_button_text": "#ffffff",
+            "custom_button_border": "rgba(0,0,0,0)",
+            "link_text_color": "",
+            "button_gradient": true,
+            "button_gradient_from": "#7a25c4",
+            "button_gradient_to": "#5e6eeb",
+            "button_gradient_angle": 90,
+            "button_gradient_start_position": 0,
+            "button_gradient_end_position": 100,
+            "button_icon_size": 16
+          },
+          "blocks": {}
+        },
+        "certifications": {
+          "type": "_product-hero-certifications",
+          "static": true,
+          "settings": {},
+          "blocks": {
+            "product_hero_certification_3CwXDa": {
+              "type": "_product-hero-certification",
+              "name": "t:product_hero.certification",
+              "settings": {
+                "image": "shopify://shop_images/impact_transparent_3f7d.png",
+                "title": "",
+                "description": ""
+              },
+              "blocks": {}
+            },
+            "product_hero_certification_fCDayV": {
+              "type": "_product-hero-certification",
+              "name": "t:product_hero.certification",
+              "settings": {
+                "image": "shopify://shop_images/awin_transparent_8e2c_1.webp",
+                "title": "",
+                "description": ""
+              },
+              "blocks": {}
+            },
+            "product_hero_certification_WCcDqW": {
+              "type": "_product-hero-certification",
+              "name": "t:product_hero.certification",
+              "settings": {
+                "image": "shopify://shop_images/rakuten_transparent_7a4f_1.webp",
+                "title": "",
+                "description": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_hero_certification_3CwXDa",
+            "product_hero_certification_fCDayV",
+            "product_hero_certification_WCcDqW"
+          ]
+        },
+        "stats": {
+          "type": "_product-hero-stats",
+          "static": true,
+          "settings": {
+            "font": "montserrat_n4",
+            "text_color": "#000000",
+            "accent_color": "#772cc8",
+            "enable_animation": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "button_JayDDj"
+      ],
+      "name": "t:product_hero.name",
+      "settings": {
+        "show_certifications": true,
+        "certification_color": "#102653",
+        "eyebrow": "Affiliate Marketing",
+        "heading": "Turn the Right Partnerships \ninto Your Next Growth Channel",
+        "heading_tag": "h1",
+        "description": "As an affiliate marketing agency, we helps brands build and grow affiliate programs \nthrough targeted partner recruitment, hands-on management, and performance \noptimization. Connect with partners who reach your customers, turn recommendations\n into sales, and build lasting value from every partnership.",
+        "service_labels": "",
+        "background_from": "#f7e9f5",
+        "background_to": "#c7e2f4",
+        "text_color": "{{ settings.color_palette.foreground }}",
+        "accent_color": "#5932d4",
+        "desktop_button_colors": "showcase",
+        "heading_gradient": "linear-gradient(100deg, #5b34c6 0%, #8b45f0 50%, #2d6bff 100%)",
+        "description_color": "#6b6a6a",
+        "service_labels_color": "#3e4c81",
+        "horizontal_alignment": "center",
+        "padding-block-start": 60,
+        "padding-block-end": 80
+      }
+    },
+    "partner_brands_z4renC": {
+      "type": "partner-brands",
+      "blocks": {
+        "brand_row_EWCndC": {
+          "type": "_brand-row",
+          "settings": {
+            "logo_motion": "left"
+          },
+          "blocks": {
+            "brand_logo_t9c4RH": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/beatbot.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_GC4JmC": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/rokid.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_8Mabq8": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/shangri-la.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_wQT3XR": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/nongfu-spring.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_WknnTg": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/molly-tea.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_VtAeLJ": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/dreame.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_Nt77LH": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/firefly.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_pGrKPP": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/roborock.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "brand_logo_t9c4RH",
+            "brand_logo_GC4JmC",
+            "brand_logo_8Mabq8",
+            "brand_logo_wQT3XR",
+            "brand_logo_WknnTg",
+            "brand_logo_VtAeLJ",
+            "brand_logo_Nt77LH",
+            "brand_logo_pGrKPP"
+          ]
+        },
+        "brand_row_tVCWLE": {
+          "type": "_brand-row",
+          "settings": {
+            "logo_motion": "right"
+          },
+          "blocks": {
+            "brand_logo_rVwLFa": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/winona.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_xjMd68": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/onwave.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_3Nt8bm": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/segway.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_RKWtND": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/tiktok.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_6JpVrE": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/tencent.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_QdzeGb": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/haier.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_zqTxDY": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/midea.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_mXgwpq": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/creality.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "brand_logo_rVwLFa",
+            "brand_logo_xjMd68",
+            "brand_logo_3Nt8bm",
+            "brand_logo_RKWtND",
+            "brand_logo_6JpVrE",
+            "brand_logo_QdzeGb",
+            "brand_logo_zqTxDY",
+            "brand_logo_mXgwpq"
+          ]
+        },
+        "brand_row_mJjjp6": {
+          "type": "_brand-row",
+          "settings": {
+            "logo_motion": "left"
+          },
+          "blocks": {
+            "brand_logo_F7pWzW": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/ireader.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_jwPnhP": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/game-bear.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_TzQ6bd": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/urban-revivo.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_FMpnwT": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/beneunder.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_dEDNfC": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/tapo.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_crp9E3": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/iflytek.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_akzqEd": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/ottocast.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            },
+            "brand_logo_hyKBEU": {
+              "type": "_brand-logo",
+              "settings": {
+                "image": "shopify://shop_images/ulanzi.png",
+                "image_scale": 25,
+                "link": "",
+                "alt": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "brand_logo_F7pWzW",
+            "brand_logo_jwPnhP",
+            "brand_logo_TzQ6bd",
+            "brand_logo_FMpnwT",
+            "brand_logo_dEDNfC",
+            "brand_logo_crp9E3",
+            "brand_logo_akzqEd",
+            "brand_logo_hyKBEU"
+          ]
+        }
+      },
+      "block_order": [
+        "brand_row_EWCndC",
+        "brand_row_tVCWLE",
+        "brand_row_mJjjp6"
+      ],
+      "name": "t:names.partner_brands",
+      "settings": {
+        "heading": "<p>Trusted by <strong>Leading Brands</strong></p>",
+        "heading_position": "overlay",
+        "font": "var(--font-heading--family)",
+        "font_size": "2.5rem",
+        "weight": "600",
+        "line_height": "1.4",
+        "letter_spacing": "normal",
+        "alignment": "center",
+        "wrap": "pretty",
+        "two_tone_heading": true,
+        "heading_color": "#111111",
+        "heading_accent_color": "#5b34c6",
+        "gradient_text": true,
+        "background_gradient_from": "{{ settings.color_palette.background }}",
+        "background_gradient_to": "{{ settings.color_palette.background }}",
+        "background_gradient_angle": 160,
+        "thickness": 0.5,
+        "divider_color": "#707070",
+        "width_percent": 100,
+        "logo_gap": 78,
+        "row_gap": 40,
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      }
+    },
+    "business_challenge_iR7zkb": {
+      "type": "business-challenge",
+      "blocks": {
+        "business_challenge_item_XDJAAj": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "1.  You’re struggling to find the right partners.",
+            "description": "<p>We identify and recruit partners whose audiences, content, and markets fit your brand.</p>",
+            "link": "",
+            "marker": "1"
+          },
+          "blocks": {}
+        },
+        "business_challenge_item_fgEXyy": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "2.  Partners sign up, but few drive sales.",
+            "description": "<p>We activate partners with clear onboarding, relevant offers, and ongoing communication.</p>",
+            "link": "",
+            "marker": "2"
+          },
+          "blocks": {}
+        },
+        "business_challenge_item_YMxyyL": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "3.  Your sales depend on a handful of partners.",
+            "description": "<p>We diversify your partner mix to uncover new audiences and reduce concentration.</p>",
+            "link": "",
+            "marker": "3"
+          },
+          "blocks": {}
+        },
+        "business_challenge_item_WaNjic": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "4.  You’re paying commissions without seeing clear value.",
+            "description": "<p>We review partner contributions and commission structures to align spending with your business goals.</p>",
+            "link": "",
+            "marker": "3"
+          },
+          "blocks": {}
+        },
+        "business_challenge_item_m3pzPp": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "5.  Affiliate program management takes too much time.",
+            "description": "<p>We manage recruitment, communications, and campaign coordination through hands-on affiliate program management, so your team can focus on the wider business.</p>",
+            "link": "",
+            "marker": "3"
+          },
+          "blocks": {}
+        },
+        "business_challenge_item_qLLxAD": {
+          "type": "_business-challenge-item",
+          "settings": {
+            "title": "6.  You can’t tell what’s working.",
+            "description": "<p>We translate program data into clear reporting and practical priorities for &nbsp;affiliate program performance optimization.</p>",
+            "link": "",
+            "marker": "3"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "business_challenge_item_XDJAAj",
+        "business_challenge_item_fgEXyy",
+        "business_challenge_item_YMxyyL",
+        "business_challenge_item_WaNjic",
+        "business_challenge_item_m3pzPp",
+        "business_challenge_item_qLLxAD"
+      ],
+      "name": "t:names.business_challenge",
+      "settings": {
+        "eyebrow": "BUSINESS CHALLENGE",
+        "heading": "Your Affiliate Program Should Be Creating More Opportunities to Grow",
+        "center_text": "GROWTH\nPOTENTIAL",
+        "caption": "Existing potential is not being fully converted into business value.",
+        "font": "var(--font-heading--family)",
+        "font_size": "2.5rem",
+        "gradient_text": true,
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
+        "background_color": "rgba(0,0,0,0)",
+        "text_color": "#000000",
+        "accent_color": "#7222c1",
+        "description_color": "#6b6b6b",
+        "caption_color": "#686868",
+        "center_text_color": "#ffffff",
+        "divider_color": "#000000",
+        "center_tint": "",
+        "initial_visible_items": 4,
+        "sticky_figure": true,
+        "enable_animation": true,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "our_approach_dJQKw8": {
+      "type": "our-approach",
+      "name": "t:our_approach.name",
+      "settings": {
+        "eyebrow": "OUR APPROACH",
+        "heading": "Build Around Your Customers. Grow Through the Right Partners.",
+        "body_primary": "<p>We start with your products, customers, target markets, and commercial goals. From there, we shape your affiliate marketing strategy, recruit relevant partners, and give them the offers, content, and support they need to promote your brand.</p>",
+        "body_secondary": "<p>As the program develops, we assess partner activity, sales quality, and costs together. This helps you make informed decisions about where to invest, which affiliate relationships to develop, and how to grow without relying too heavily on a small group of partners. Our affiliate program management approach helps keep these activities aligned with your business goals.</p>",
+        "image": "shopify://shop_images/affiliate-marketing_our-approach.png",
+        "image_alt": "",
+        "font": "montserrat_n5",
+        "text_color": "#000000",
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
+        "background": "",
+        "padding-block-start": 80,
+        "padding-block-end": 80,
+        "padding_mobile_top": 40,
+        "padding_mobile_bottom": 40,
+        "enable_reveal": true
+      }
+    },
+    "service_scope_VaDYAw": {
+      "type": "service-scope",
+      "blocks": {
+        "card_ETxkQz": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Affiliate Program Audit & Growth Strategy",
+            "description": "<p>We assess your existing program or launch readiness, customer journey, and commercial goals. You receive a prioritized roadmap with opportunities, recommended actions, and measures of success.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_wKwRVy": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Platform Selection & Program Setup",
+            "description": "<p>We evaluate affiliate marketing platforms requirements and support affiliate program configuration, application criteria, and partner terms. You receive a setup plan and launch checklist tailored to your business.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_jTHQUi": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Tracking & Measurement Coordination",
+            "description": "<p>We work with your affiliate tracking platform and technical teams to define tracking requirements and validate key conversion events. You receive a measurement plan and documented validation findings.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_HJg9Ee": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Partner Research & Recruitment",
+            "description": "<p>We identify relevant publishers, creators, and other affiliate partners across suitable affiliate networks, then manage outreach and applications. You receive a qualified prospect pipeline and recruitment updates.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_xg8a6q": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Partner Onboarding & Activation",
+            "description": "<p>We guide approved partners through your program, offers, and promotional resources. You receive an onboarding pack and activation plan designed to turn sign-ups into active partnerships.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_nMqphe": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Commission & Incentive Planning",
+            "description": "<p>We develop commission recommendations and promotional incentives around your margins and objectives. You receive a proposed commission structure with clear eligibility and performance criteria.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_C7f6z4": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Campaign & Content Coordination",
+            "description": "<p>We coordinate partner briefs, promotional calendars, and asset requirements for launches and seasonal campaigns. You receive a campaign plan and partner-ready promotional guidance.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_Vc9BCV": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Partner Quality & Program Monitoring",
+            "description": "<p>We review partner activity against agreed program rules and flag concerns for action. You receive monitoring findings and recommendations to help protect your brand and budget.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        },
+        "card_ib8EG6": {
+          "type": "card",
+          "settings": {
+            "tab": "tab_1",
+            "tag": "",
+            "illustration": "none",
+            "heading": "Performance Reporting & Optimization",
+            "description": "<p>We analyze partner activity, conversions, revenue, and program costs. You receive performance reports with clear findings, priorities, and recommended next steps.</p>",
+            "deliverable": "",
+            "link": "",
+            "link_label": "Learn more"
+          }
+        }
+      },
+      "block_order": [
+        "card_ETxkQz",
+        "card_wKwRVy",
+        "card_jTHQUi",
+        "card_HJg9Ee",
+        "card_xg8a6q",
+        "card_nMqphe",
+        "card_C7f6z4",
+        "card_Vc9BCV",
+        "card_ib8EG6"
+      ],
+      "name": "t:service_scope.name",
+      "settings": {
+        "layout": "standard",
+        "scroll_gallery": false,
+        "eyebrow": "SERVICE SCOPE",
+        "heading": "What Is Included",
+        "description": "<p>End-to-end affiliate marketing program support, from strategy and setup to partner development and ongoing optimization.</p>",
+        "tab_1_label": "Shopify",
+        "tab_1_heading": "",
+        "tab_1_description": "",
+        "tab_1_note": "",
+        "tab_2_label": "WordPress",
+        "tab_2_heading": "",
+        "tab_2_description": "",
+        "tab_2_note": "",
+        "font": "montserrat_n4",
+        "text_color": "#000000",
+        "card_heading_color": "#241c52",
+        "accent_color": "#5b34c6",
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
+        "background": "rgba(230, 236, 255, 0.6\n)",
+        "card_background": "#ffffff",
+        "card_opacity": 58,
+        "card_border": "#ffffff",
+        "card_radius": 13,
+        "column_gap": 24,
+        "row_gap": 24,
+        "padding-block-start": 80,
+        "padding-block-end": 80,
+        "padding_mobile_top": 40,
+        "padding_mobile_bottom": 40,
+        "enable_reveal": true
+      }
+    },
+    "delivery_process_Adtgjg": {
+      "type": "delivery-process",
+      "blocks": {
+        "step_PMTbKg": {
+          "type": "step",
+          "settings": {
+            "heading": "Discover & Assess",
+            "description": "<p>We review your business goals, target markets, website readiness, and existing affiliate activity.</p>",
+            "deliverable": ""
+          }
+        },
+        "step_RK4exK": {
+          "type": "step",
+          "settings": {
+            "heading": "Build the Plan",
+            "description": "<p>We define your affiliate marketing strategy, partner strategy, commission approach, measurement framework, and launch priorities.</p>",
+            "deliverable": ""
+          }
+        },
+        "step_jFFWg7": {
+          "type": "step",
+          "settings": {
+            "heading": "Set Up & Validate",
+            "description": "<p>We coordinate affiliate program setup, prepare partner materials, and check tracking before launch.</p>",
+            "deliverable": ""
+          }
+        },
+        "step_tL7iNB": {
+          "type": "step",
+          "settings": {
+            "heading": "Recruit & Activate",
+            "description": "<p>We approach relevant partners, onboard approved applicants, and support their first promotions.</p>",
+            "deliverable": ""
+          }
+        },
+        "step_Qb6M37": {
+          "type": "step",
+          "settings": {
+            "heading": "Measure & Improve",
+            "description": "<p>We review results, develop productive relationships, and refine the program as new opportunities emerge.</p>",
+            "deliverable": ""
+          }
+        }
+      },
+      "block_order": [
+        "step_PMTbKg",
+        "step_RK4exK",
+        "step_jFFWg7",
+        "step_tL7iNB",
+        "step_Qb6M37"
+      ],
+      "name": "Delivery process",
+      "settings": {
+        "eyebrow": "DELIVERY PROCESS",
+        "heading": "A Clear Path from Affiliate Program Planning to Ongoing Growth",
+        "description": "<p>Each stage defines what needs to happen, what your team needs to provide, and how progress will be assessed through our affiliate program management process.</p>",
+        "background": "",
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
+        "text_color": "#000000",
+        "accent_color": "#9621c4",
+        "step_gap": 60,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "featured_client_story_ChKJVj": {
+      "type": "featured-client-story",
+      "blocks": {
+        "client_story_metric_zLRcgq": {
+          "type": "_client-story-metric",
+          "settings": {
+            "value": "1,032",
+            "label": "Quality Affiliate Partners"
+          },
+          "blocks": {}
+        },
+        "client_story_metric_jtqQkg": {
+          "type": "_client-story-metric",
+          "settings": {
+            "value": "$1,700",
+            "label": "Average Order Value"
+          },
+          "blocks": {}
+        },
+        "client_story_metric_MwnYiR": {
+          "type": "_client-story-metric",
+          "settings": {
+            "value": "$22",
+            "label": "Earnings per Click（EPC）"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "client_story_metric_zLRcgq",
+        "client_story_metric_jtqQkg",
+        "client_story_metric_MwnYiR"
+      ],
+      "name": "t:client_story.name",
+      "settings": {
+        "layout": "card",
+        "eyebrow": "FEATURED CLIENT STORY",
+        "heading": "E-Bike Brand Built a 1,032-Partner Network with Affiliate Marketing",
+        "description": "<p>An e-bike brand sought to expand sales across North America and Europe. ME recruited relevant publishers and creators, tailored partner incentives and strengthened attribution, building a network of 1,032 quality affiliates.<br/></p>",
+        "image": "shopify://shop_images/affiliate_marketing.png",
+        "image_alt": "",
+        "link_label": "View Case Study",
+        "link": "https://meetdtc-40icat5f.myshopify.com/blogs/our-work/loyalty-programs",
+        "font": "montserrat_n5",
+        "text_color": "#000000",
+        "heading_gradient": "linear-gradient(100deg, rgba(91, 52, 198, 1), rgba(139, 69, 240, 1) 85%)",
+        "background": "",
+        "panel_background": "linear-gradient(105.9376deg, rgba(19, 98, 250, 0.05) 3.724%, rgba(109, 40, 217, 0.05) 96.276%)",
+        "accent_color": "#6d28d9",
+        "media_background": "#fdfdfd",
+        "button_background": "#6d28d9",
+        "button_text_color": "#ffffff",
+        "card_radius": 28,
+        "padding-block-start": 80,
+        "padding-block-end": 80,
+        "enable_reveal": false
+      }
+    },
+    "faq_XyKTzC": {
+      "type": "faq",
+      "blocks": {
+        "faq_row_XdLKBG": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q1. What is affiliate marketing, and how does it work for brands?",
+            "answer": "<p>Affiliate marketing is a partnership model in which publishers, creators, or other partners promote your products and earn a commission for qualifying actions, such as completed sales. For brands, it involves setting program terms, recruiting suitable partners, and using tracking links or codes to connect qualifying actions to the referring partner.</p>",
+            "open_by_default": true
+          },
+          "blocks": {}
+        },
+        "faq_row_ckALeW": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q2. How do we choose an affiliate marketing network or platform for our brand?",
+            "answer": "<p>Yes. Our proposed launch scope covers strategy, platform and setup coordination, tracking validation, partner materials, and recruitment. We first assess your website, product offering, and margins to define a practical starting point.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_8DWdMn": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q3. Can ME improve an existing affiliate marketing program?",
+            "answer": "<p>Yes. We review your partner mix, activity levels, commission structure, and measurement setup. The findings help determine whether the priority is recruitment, partner activation, cost efficiency, or broader program changes.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_6Vcq7e": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q4. What types of affiliate marketing partners can we work with?",
+            "answer": "<p>Potential partners include content publishers, creators, review and comparison sites, and loyalty or rewards platforms. The right mix depends on your customers, markets, product category, and commercial objectives.<br/></p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_idcK38": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q5. How do you choose affiliate partners?",
+            "answer": "<p>We assess audience relevance, market coverage, content quality, promotional methods, and alignment with your brand. Recruitment focuses on partners with a clear role in your customer journey.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_mtDEQH": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q6. How are affiliate commissions decided?",
+            "answer": "<p>Commission recommendations consider product margins, order value, acquisition goals, and partner contribution. Different rates or incentives may be proposed for different products, partner groups, or qualifying actions.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_TfzdMb": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q7. How do we track affiliate marketing sales and conversions effectively?",
+            "answer": "<p>We agree on a measurement framework before launch or optimization. Depending on the data available, this can include active partners, conversions, affiliate revenue, new customer orders, and acquisition costs. Attributed sales alone do not establish incremental growth.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_CGMX33": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q8. How soon can we expect results?",
+            "answer": "<p>Timing depends on your starting point, platform readiness, partner recruitment, and customer purchase cycle. We establish milestones during planning and distinguish early indicators, such as partner activation, from sales outcomes.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_H88kCk": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q9. What will our team need to provide?",
+            "answer": "<p>Typical inputs include website and platform access, product information, brand guidelines, promotional assets, and commercial parameters. Your team also approves program terms, commissions, and key offers.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        },
+        "faq_row_ABzErp": {
+          "type": "_faq-row",
+          "settings": {
+            "question": "Q10.  Does affiliate marketing replace our other marketing channels?",
+            "answer": "<p>Affiliate marketing can complement paid media, SEO, email, and other channels. Coordinating promotions and measurement across channels helps create a consistent customer experience and makes overlapping contributions easier to assess.</p>",
+            "open_by_default": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "faq_row_XdLKBG",
+        "faq_row_ckALeW",
+        "faq_row_8DWdMn",
+        "faq_row_6Vcq7e",
+        "faq_row_idcK38",
+        "faq_row_mtDEQH",
+        "faq_row_TfzdMb",
+        "faq_row_CGMX33",
+        "faq_row_H88kCk",
+        "faq_row_ABzErp"
+      ],
+      "name": "t:names.faq_section",
+      "settings": {
+        "layout_style": "cards",
+        "eyebrow": "FAQ",
+        "heading": "<p>About Working With ME</p>",
+        "description": "<p>How we work, what we cover, and what happens after you get in touch.</p>",
+        "font": "var(--font-heading--family)",
+        "font_size": "2.5rem",
+        "weight": "600",
+        "line_height": "1.2",
+        "wrap": "balance",
+        "gradient_text": true,
+        "background_gradient_from": "rgba(0,0,0,0)",
+        "background_gradient_to": "rgba(0,0,0,0)",
+        "background_gradient_angle": 104,
+        "row_background": "{{ settings.color_palette.background }}",
+        "row_background_opacity": 60,
+        "row_radius": 16,
+        "row_gap": 8,
+        "question_color": "#8b45f0",
+        "answer_color": "#595959",
+        "icon_color": "#3f4eff",
+        "heading_gap": 52,
+        "list_max_width": 1140,
+        "padding-block-start": 80,
+        "padding-block-end": 80,
+        "row_radius_mobile": 12
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "page_background_n8zJR6",
+    "product_hero_jiNakp",
+    "partner_brands_z4renC",
+    "business_challenge_iR7zkb",
+    "our_approach_dJQKw8",
+    "service_scope_VaDYAw",
+    "delivery_process_Adtgjg",
+    "featured_client_story_ChKJVj",
+    "faq_XyKTzC"
+  ]
+}

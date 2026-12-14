@@ -84,7 +84,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<p>Meet Experience (ME) is a digital marketing and technology agency helping businesses grow through website development, SEO and AI SEO (GEO), affiliate marketing, and email marketing. We combine strategy, implementation and ongoing optimization to support local growth and international expansion.</p>",
+                "text": "<p>Meet Experience (ME) is a digital marketing and technology agency helping businesses grow through website development, SEO and GEO (AI SEO), affiliate marketing, and email marketing. We combine strategy, implementation and ongoing optimization to support local growth and international expansion.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
