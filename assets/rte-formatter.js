@@ -14,6 +14,7 @@ class RTEFormatter extends Component {
   connectedCallback() {
     super.connectedCallback();
     this.querySelectorAll('table').forEach(this.#formatTable);
+    this.#buildAutoToc();
     this.#setupToc();
   }
 
@@ -21,12 +22,72 @@ class RTEFormatter extends Component {
     super.updatedCallback();
     this.#cleanupToc();
     this.querySelectorAll('table').forEach(this.#formatTable);
+    this.#buildAutoToc();
     this.#setupToc();
   }
 
   disconnectedCallback() {
     this.#cleanupToc();
     super.disconnectedCallback();
+  }
+
+  /** Populate desktop and mobile TOCs from article H2 headings when data-auto-toc is present. */
+  #buildAutoToc() {
+    const desktopToc = this.querySelector('.verz-toc[data-auto-toc]');
+    const mobileToc = this.querySelector('.verz-mobile-toc[data-auto-toc]');
+    if (!desktopToc && !mobileToc) return;
+
+    const main = this.querySelector('.verz-article-main');
+    if (!main) return;
+
+    const headings = [...main.querySelectorAll('h2')].filter((h) => h.textContent?.trim());
+    if (headings.length === 0) {
+      if (desktopToc instanceof HTMLElement) desktopToc.hidden = true;
+      if (mobileToc instanceof HTMLElement) mobileToc.hidden = true;
+      return;
+    }
+
+    const usedIds = new Set(
+      [...this.querySelectorAll('[id]')].map((el) => el.id).filter(Boolean)
+    );
+
+    const items = headings.map((heading, index) => {
+      const label = heading.getAttribute('data-toc-label')?.trim() || heading.textContent?.trim() || '';
+      let id = heading.id?.trim();
+      if (!id) {
+        const base =
+          label
+            .toLowerCase()
+            .replace(/[^a-z0-9\u4e00-\u9fff]+/g, '-')
+            .replace(/^-+|-+$/g, '') || `section-${index + 1}`;
+        id = base;
+        let suffix = 2;
+        while (usedIds.has(id) || document.getElementById(id)) {
+          id = `${base}-${suffix++}`;
+        }
+        heading.id = id;
+        usedIds.add(id);
+      }
+      return { id, label };
+    });
+
+    const fillNav = (container) => {
+      if (!(container instanceof HTMLElement)) return;
+      const nav = container.querySelector('nav');
+      if (!nav) return;
+      nav.replaceChildren(
+        ...items.map(({ id, label }) => {
+          const link = document.createElement('a');
+          link.href = `#${id}`;
+          link.textContent = label;
+          return link;
+        })
+      );
+      container.hidden = false;
+    };
+
+    fillNav(desktopToc);
+    fillNav(mobileToc);
   }
 
   /** Enhance legacy article directories while retaining native details and anchor links. */

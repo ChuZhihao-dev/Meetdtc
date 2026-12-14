@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "padding-block-start": 16,
+        "padding-block-end": 16
+      }
+    },
+    "main": {
+      "type": "main-blog-post-editorial",
+      "settings": {
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 24,
+        "padding-block-end": 60,
+        "show_toc": true,
+        "show_reading_time": true,
+        "show_cta": true,
+        "cta_heading": "Ready to Scale Your DTC Brand?",
+        "cta_button_label": "Talk to Our Team →",
+        "cta_button_link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main"
+  ]
+}

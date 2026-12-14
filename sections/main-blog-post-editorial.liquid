@@ -1,0 +1,304 @@
+{% comment %}
+  Editorial blog post section.
+  Renders clean Shopify articles inside the shared hero banner, overlapping card,
+  auto-generated desktop/mobile table of contents, reading time, and configurable CTA.
+  @example
+  <!-- Assign the "editorial" article template to new blog posts in Shopify Admin -->
+{% endcomment %}
+
+{% liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+
+  render 'blog-article-editorial-styles'
+
+  assign hero_image = article.metafields.custom.hero_image.value | default: article.image
+
+  assign plain_words = article.content | strip_html | split: ' '
+  assign reading_minutes = plain_words.size | divided_by: 200
+  if reading_minutes < 1
+    assign reading_minutes = 1
+  endif
+
+  assign show_auto_cta = false
+  if section.settings.show_cta
+    if section.settings.cta_heading != blank or section.settings.cta_button_label != blank
+      unless article.content contains 'me-standard-cta'
+        assign show_auto_cta = true
+      endunless
+    endif
+  endif
+%}
+
+<div
+  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+></div>
+<div class="section editorial-blog-post{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
+  <div
+    class="
+      spacing-style
+      layout-panel-flex
+      layout-panel-flex--column
+      section-content-wrapper
+      mobile-column
+      editorial-blog-post__layout
+    "
+    style="
+      {% render 'layout-panel-style', settings: section.settings %}
+      {% render 'spacing-style', settings: section.settings %}
+    "
+  >
+    <rte-formatter class="me-af-wrapper--native">
+      {% if hero_image != blank %}
+        {% liquid
+          assign hero_alt = hero_image.alt | default: article.title
+        %}
+        <div class="verz-hero-banner">
+          {{
+            hero_image
+            | image_url: width: 1920
+            | image_tag:
+              width: hero_image.width,
+              height: hero_image.height,
+              widths: '480, 768, 1008, 1440, 1920',
+              sizes: '(min-width: 1080px) 1008px, calc(100vw - 32px)',
+              loading: 'eager',
+              fetchpriority: 'high',
+              alt: hero_alt
+          }}
+        </div>
+      {% endif %}
+
+      <div class="verz-overlapping-holder{% if hero_image == blank %} verz-overlapping-holder--no-hero{% endif %}">
+        <div class="verz-grid-layout">
+          {% if section.settings.show_toc %}
+            <aside class="verz-toc" data-auto-toc hidden aria-label="{{ 'blogs.article.toc_label' | t }}">
+              <p class="verz-toc-heading">{{ 'blogs.article.toc_heading' | t }}</p>
+              <nav></nav>
+            </aside>
+          {% endif %}
+
+          <article class="verz-article-main">
+            {% if section.settings.show_toc %}
+              <details class="verz-mobile-toc" data-auto-toc hidden>
+                <summary>{{ 'blogs.article.toc_mobile_heading' | t }}</summary>
+                <nav></nav>
+              </details>
+            {% endif %}
+
+            <h1>{{ article.title | escape }}</h1>
+
+            <div class="article-meta-row">
+              <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+                {{- article.published_at | date: '%d %B %Y' -}}
+              </time>
+              {% if article.tags.size > 0 %}
+                <span class="article-meta-tag">{{ article.tags.first | escape }}</span>
+              {% endif %}
+              {% if section.settings.show_reading_time %}
+                <span>{{ 'blogs.article.reading_time' | t: minutes: reading_minutes }}</span>
+              {% endif %}
+            </div>
+
+            {% if article.excerpt != blank %}
+              <div class="verz-deck">{{ article.excerpt }}</div>
+            {% endif %}
+
+            <div class="verz-article-body rte">
+              {{ article.content }}
+            </div>
+
+            {% if show_auto_cta %}
+              <div class="me-standard-cta">
+                {% if section.settings.cta_heading != blank %}
+                  <h3>{{ section.settings.cta_heading | escape }}</h3>
+                {% endif %}
+                {% if section.settings.cta_button_label != blank and section.settings.cta_button_link != blank %}
+                  <a class="cta-btn" href="{{ section.settings.cta_button_link }}">
+                    {{- section.settings.cta_button_label | escape -}}
+                  </a>
+                {% endif %}
+              </div>
+            {% endif %}
+          </article>
+        </div>
+      </div>
+    </rte-formatter>
+
+    {% if blog.comments_enabled? %}
+      <div class="blog-post-comments-container">
+        <h2 class="h3">{{- 'blogs.article.comments_heading' | t: count: article.comments_count -}}</h2>
+
+        <div class="blog-post-comments">
+          {% paginate article.comments by 10 %}
+            {% for comment in article.comments %}
+              <div class="blog-post-comment">
+                {{ comment.content }}
+                <div class="blog-post-comment__author">
+                  <span class="blog-post-comment__author-name">{{- comment.author -}}</span>
+                  <span>{{- 'blogs.article.comment_author_separator' | t -}}</span>
+                  <span class="blog-post-comment__date">
+                    {{- comment.created_at | time_tag: format: 'date' -}}
+                  </span>
+                </div>
+              </div>
+            {% endfor %}
+
+            <div class="blog-post-comments-pagination">
+              {{- paginate | default_pagination -}}
+            </div>
+          {% endpaginate %}
+        </div>
+
+        {% render 'blog-comment-form', article: article, section_id: section.id %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script type="application/ld+json">
+  {{ article | structured_data }}
+</script>
+
+{% stylesheet %}
+  .editorial-blog-post.section {
+    padding-block-start: var(--section-top-offset, 0px);
+  }
+
+  @media screen and (max-width: 749px) {
+    .editorial-blog-post__layout {
+      min-inline-size: 0;
+      gap: 20px;
+      padding-block: min(var(--padding-block-start, 24px), 24px) min(var(--padding-block-end, 32px), 32px);
+    }
+  }
+
+  .editorial-blog-post .blog-post-comments-container {
+    width: 100%;
+    max-width: var(--normal-content-width);
+    margin: 0 auto;
+  }
+
+  .editorial-blog-post .blog-post-comments {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-3xl);
+  }
+
+  .editorial-blog-post .blog-post-comment__author {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-2xs);
+    margin-top: var(--margin-md);
+    font-size: var(--font-size--body-sm);
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-subdued-text));
+  }
+
+  .editorial-blog-post .blog-post-comments-pagination {
+    display: flex;
+    justify-content: center;
+    gap: var(--gap-2xs);
+  }
+
+  .editorial-blog-post .blog-post-comments-pagination,
+  .editorial-blog-post .blog-post-comments-pagination a {
+    color: var(--color-foreground);
+  }
+
+  .editorial-blog-post .blog-post-comments-pagination .current,
+  .editorial-blog-post .blog-post-comments-pagination a {
+    display: block;
+    padding: var(--padding-2xs) var(--padding-xs);
+  }
+
+  .editorial-blog-post .blog-post-comments-pagination .current,
+  .editorial-blog-post .blog-post-comments-pagination a:hover {
+    border-bottom: 1px solid var(--color-foreground);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blog_editorial.section_name",
+  "class": "section-wrapper",
+  "enabled_on": {
+    "templates": ["article"]
+  },
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "placeholder": "t:settings.default"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "t:blog_editorial.header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_toc",
+      "label": "t:blog_editorial.show_toc",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reading_time",
+      "label": "t:blog_editorial.show_reading_time",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "t:blog_editorial.show_cta",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_heading",
+      "label": "t:blog_editorial.cta_heading",
+      "default": "Ready to Scale Your DTC Brand?",
+      "visible_if": "{{ section.settings.show_cta }}"
+    },
+    {
+      "type": "text",
+      "id": "cta_button_label",
+      "label": "t:blog_editorial.cta_button_label",
+      "default": "Talk to Our Team →",
+      "visible_if": "{{ section.settings.show_cta }}"
+    },
+    {
+      "type": "url",
+      "id": "cta_button_link",
+      "label": "t:blog_editorial.cta_button_link",
+      "visible_if": "{{ section.settings.show_cta }}"
+    }
+  ],
+  "presets": []
+}
+{% endschema %}

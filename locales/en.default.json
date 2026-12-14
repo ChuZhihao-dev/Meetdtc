@@ -236,7 +236,11 @@
         "one": "{{ count }} comment",
         "other": "{{ count }} comments"
       },
-      "comment_author_separator": "•"
+      "comment_author_separator": "•",
+      "reading_time": "{{ minutes }} min read",
+      "toc_label": "Table of contents",
+      "toc_heading": "SUMMARY",
+      "toc_mobile_heading": "SUMMARY / TABLE OF CONTENTS ▾"
     },
     "comment_form": {
       "email": "Email",

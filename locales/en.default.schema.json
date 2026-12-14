@@ -295,6 +295,16 @@
     "media_border": "Image border",
     "placeholder_color": "Image placeholder text"
   },
+  "blog_editorial": {
+    "section_name": "Editorial blog post",
+    "header": "Editorial layout",
+    "show_toc": "Auto-generate table of contents",
+    "show_reading_time": "Show estimated reading time",
+    "show_cta": "Show bottom call to action",
+    "cta_heading": "CTA heading",
+    "cta_button_label": "CTA button label",
+    "cta_button_link": "CTA button link"
+  },
   "blog_filter": {
     "category_order": "Category order",
     "category_order_info": "Enter exact article tag names, one per line, in the desired order (case-sensitive). Unlisted tags appear afterward. Blank, duplicate and unknown entries are ignored. Leave blank for the default order. All Categories stays first.",
